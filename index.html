@@ -1,7 +1,7 @@
 <!doctype html>
 <html
-  lang="en"
-  dir="ltr"
+  lang="fa"
+  dir="rtl"
 >
   <head>
     <meta charset="UTF-8" />
@@ -23,920 +23,10 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      :root {
-        --bg: #0d0f12;
-        --bg-soft: #14171c;
-        --card: #181c22;
-        --card-hover: #1e232b;
-        --fg: #eae6de;
-        --fg-dim: #b8b4ac;
-        --muted: #7a7770;
-        --muted-dim: #4a4844;
-        --accent: #d4a24c;
-        --accent-bright: #e8b85e;
-        --accent-soft: rgba(212, 162, 76, 0.12);
-        --border: rgba(255, 255, 255, 0.07);
-        --border-bright: rgba(255, 255, 255, 0.15);
-        --serif: 'Fraunces', Georgia, serif;
-        --sans: 'Inter', system-ui, sans-serif;
-        --mono: 'JetBrains Mono', monospace;
-        --fa-sans: 'Vazirmatn', sans-serif;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        background: var(--bg);
-        color: var(--fg);
-        font-family: var(--sans);
-        font-size: 15px;
-        line-height: 1.6;
-        min-height: 100vh;
-        position: relative;
-        overflow-x: hidden;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      /* Grain texture overlay */
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 1;
-        opacity: 0.35;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-        mix-blend-mode: overlay;
-      }
-
-      /* Ambient amber glow */
-      body::after {
-        content: '';
-        position: fixed;
-        top: -300px;
-        right: -200px;
-        width: 800px;
-        height: 800px;
-        background: radial-gradient(
-          circle,
-          rgba(212, 162, 76, 0.09) 0%,
-          transparent 60%
-        );
-        pointer-events: none;
-        z-index: 0;
-      }
-
-      .page {
-        position: relative;
-        z-index: 2;
-        max-width: 1240px;
-        margin: 0 auto;
-        padding: 56px 40px 100px;
-      }
-
-      /* === Language toggle === */
-      .lang-toggle {
-        position: fixed;
-        top: 24px;
-        right: 24px;
-        z-index: 100;
-        display: flex;
-        background: rgba(24, 28, 34, 0.85);
-        border: 1px solid var(--border-bright);
-        border-radius: 999px;
-        padding: 4px;
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-      }
-
-      .lang-toggle button {
-        background: transparent;
-        border: none;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.1em;
-        padding: 8px 18px;
-        border-radius: 999px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .lang-toggle button.active {
-        background: var(--accent);
-        color: #0d0f12;
-      }
-
-      .lang-toggle button:not(.active):hover {
-        color: var(--fg);
-      }
-
-      /* Language visibility */
-      html[dir='rtl'] .lang-en {
-        display: none !important;
-      }
-      html[dir='ltr'] .lang-fa {
-        display: none !important;
-      }
-      html[dir='rtl'] body {
-        font-family: var(--fa-sans);
-      }
-
-      /* === Header === */
-      .header {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: end;
-        gap: 48px;
-        padding-bottom: 44px;
-        margin-bottom: 56px;
-        border-bottom: 1px solid var(--border);
-        position: relative;
-      }
-
-      .header::after {
-        content: '';
-        position: absolute;
-        bottom: -1px;
-        left: 0;
-        width: 140px;
-        height: 1px;
-        background: var(--accent);
-      }
-
-      html[dir='rtl'] .header::after {
-        left: auto;
-        right: 0;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-family: var(--mono);
-        font-size: 11px;
-        letter-spacing: 0.2em;
-        color: var(--accent);
-        text-transform: uppercase;
-        margin-bottom: 18px;
-      }
-
-      .eyebrow::before {
-        content: '';
-        width: 8px;
-        height: 8px;
-        background: var(--accent);
-        border-radius: 50%;
-        box-shadow: 0 0 12px var(--accent);
-        animation: pulse 2.4s ease-in-out infinite;
-      }
-
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.55;
-          transform: scale(0.8);
-        }
-      }
-
-      .name {
-        font-family: var(--serif);
-        font-weight: 300;
-        font-size: clamp(48px, 7.5vw, 104px);
-        line-height: 0.95;
-        letter-spacing: -0.035em;
-        color: var(--fg);
-        margin-bottom: 22px;
-      }
-
-      .name em {
-        font-style: italic;
-        font-weight: 500;
-        color: var(--accent);
-      }
-
-      html[dir='rtl'] .name {
-        font-family: var(--fa-sans);
-        font-weight: 900;
-        letter-spacing: -0.02em;
-      }
-
-      html[dir='rtl'] .name em {
-        font-style: normal;
-        font-weight: 300;
-        color: var(--accent);
-      }
-
-      .title-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px 14px;
-        font-size: 14px;
-        color: var(--fg-dim);
-        font-weight: 400;
-      }
-
-      .title-row span {
-        position: relative;
-      }
-
-      .title-row span:not(:last-child)::after {
-        content: '/';
-        margin-left: 14px;
-        color: var(--muted-dim);
-      }
-
-      html[dir='rtl'] .title-row span:not(:last-child)::after {
-        margin-left: 0;
-        margin-right: 14px;
-      }
-
-      .contact-block {
-        text-align: right;
-        font-size: 13px;
-        min-width: 220px;
-      }
-
-      html[dir='rtl'] .contact-block {
-        text-align: left;
-      }
-
-      .contact-block .label {
-        font-family: var(--mono);
-        color: var(--muted);
-        font-size: 10px;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        display: block;
-        margin-bottom: 8px;
-      }
-
-      .contact-block a {
-        display: block;
-        color: var(--fg-dim);
-        text-decoration: none;
-        padding: 3px 0;
-        transition:
-          color 0.2s,
-          transform 0.2s;
-        font-family: var(--mono);
-        font-size: 11.5px;
-        letter-spacing: 0.01em;
-      }
-
-      .contact-block a:hover {
-        color: var(--accent);
-        transform: translateX(-3px);
-      }
-      html[dir='rtl'] .contact-block a:hover {
-        transform: translateX(3px);
-      }
-
-      /* === Layout === */
-      .layout {
-        display: grid;
-        grid-template-columns: 280px 1fr;
-        gap: 64px;
-      }
-
-      aside {
-        position: sticky;
-        top: 32px;
-        align-self: start;
-      }
-
-      .section-label {
-        display: flex;
-        align-items: baseline;
-        gap: 12px;
-        font-family: var(--mono);
-        font-size: 11px;
-        letter-spacing: 0.2em;
-        color: var(--muted);
-        text-transform: uppercase;
-        margin-bottom: 22px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .section-label .num {
-        color: var(--accent);
-        font-weight: 500;
-      }
-
-      .sidebar-section {
-        margin-bottom: 44px;
-      }
-
-      /* Skills */
-      .skill-group {
-        margin-bottom: 22px;
-      }
-      .skill-group:last-child {
-        margin-bottom: 0;
-      }
-
-      .skill-group h4 {
-        font-family: var(--sans);
-        font-size: 11px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 12px;
-        font-weight: 600;
-      }
-
-      html[dir='rtl'] .skill-group h4 {
-        font-family: var(--fa-sans);
-        letter-spacing: 0;
-      }
-
-      .skill-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-
-      .skill-tag {
-        font-family: var(--mono);
-        font-size: 10.5px;
-        padding: 5px 10px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        color: var(--fg-dim);
-        transition: all 0.2s;
-        cursor: default;
-      }
-
-      .skill-tag:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-        background: var(--accent-soft);
-        transform: translateY(-1px);
-      }
-
-      /* Info cards (languages, education) */
-      .info-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 16px 18px;
-        margin-bottom: 12px;
-        transition: border-color 0.2s;
-      }
-
-      .info-card:hover {
-        border-color: var(--border-bright);
-      }
-
-      .info-card h4 {
-        font-family: var(--mono);
-        font-size: 10px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 10px;
-        font-weight: 500;
-      }
-
-      html[dir='rtl'] .info-card h4 {
-        letter-spacing: 0;
-        font-family: var(--fa-sans);
-        font-size: 11px;
-      }
-
-      .info-card .big {
-        font-size: 15px;
-        color: var(--fg);
-        margin-bottom: 4px;
-        font-weight: 500;
-        font-family: var(--serif);
-      }
-
-      html[dir='rtl'] .info-card .big {
-        font-family: var(--fa-sans);
-        font-weight: 700;
-      }
-
-      .info-card p {
-        font-size: 12.5px;
-        color: var(--fg-dim);
-        line-height: 1.55;
-      }
-      .info-card .muted {
-        color: var(--muted);
-        font-size: 11.5px;
-        margin-top: 4px;
-        font-family: var(--mono);
-      }
-
-      /* Stats */
-      .stat-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        padding: 10px 0;
-        border-bottom: 1px dashed var(--border);
-      }
-      .stat-row:last-child {
-        border-bottom: none;
-      }
-
-      .stat-row .num {
-        font-family: var(--serif);
-        font-size: 22px;
-        color: var(--accent);
-        font-weight: 500;
-      }
-
-      html[dir='rtl'] .stat-row .num {
-        font-family: var(--fa-sans);
-        font-weight: 700;
-      }
-
-      .stat-row .label {
-        font-size: 11.5px;
-        color: var(--fg-dim);
-        text-align: right;
-      }
-
-      html[dir='rtl'] .stat-row .label {
-        text-align: left;
-      }
-
-      /* === Main content === */
-      .main-section {
-        margin-bottom: 64px;
-      }
-      .main-section:last-child {
-        margin-bottom: 0;
-      }
-
-      .main-section h2 {
-        font-family: var(--serif);
-        font-weight: 400;
-        font-size: 38px;
-        line-height: 1.1;
-        letter-spacing: -0.02em;
-        margin-bottom: 28px;
-        display: flex;
-        align-items: baseline;
-        gap: 18px;
-        color: var(--fg);
-      }
-
-      html[dir='rtl'] .main-section h2 {
-        font-family: var(--fa-sans);
-        font-weight: 700;
-        font-size: 32px;
-      }
-
-      .main-section h2 .num {
-        font-family: var(--mono);
-        font-size: 13px;
-        color: var(--accent);
-        font-weight: 500;
-        letter-spacing: 0.1em;
-      }
-
-      .summary-text {
-        font-size: 16px;
-        line-height: 1.75;
-        color: var(--fg-dim);
-        max-width: 68ch;
-      }
-
-      html[dir='rtl'] .summary-text {
-        font-size: 15px;
-      }
-
-      .summary-text strong {
-        color: var(--fg);
-        font-weight: 500;
-      }
-
-      /* Experience timeline */
-      .experience-item {
-        margin-bottom: 44px;
-        padding-left: 28px;
-        border-left: 1px solid var(--border);
-        position: relative;
-      }
-
-      html[dir='rtl'] .experience-item {
-        padding-left: 0;
-        padding-right: 28px;
-        border-left: none;
-        border-right: 1px solid var(--border);
-      }
-
-      .experience-item::before {
-        content: '';
-        position: absolute;
-        left: -5px;
-        top: 6px;
-        width: 9px;
-        height: 9px;
-        background: var(--bg);
-        border: 2px solid var(--accent);
-        border-radius: 50%;
-        transition: all 0.3s;
-      }
-
-      html[dir='rtl'] .experience-item::before {
-        left: auto;
-        right: -5px;
-      }
-
-      .experience-item:hover::before {
-        background: var(--accent);
-        box-shadow: 0 0 10px var(--accent);
-      }
-
-      .exp-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        flex-wrap: wrap;
-        gap: 8px 16px;
-        margin-bottom: 4px;
-      }
-
-      .exp-title {
-        font-family: var(--serif);
-        font-size: 22px;
-        font-weight: 500;
-        color: var(--fg);
-        letter-spacing: -0.01em;
-      }
-
-      html[dir='rtl'] .exp-title {
-        font-family: var(--fa-sans);
-        font-weight: 700;
-        font-size: 19px;
-      }
-
-      .exp-meta {
-        font-family: var(--mono);
-        font-size: 12px;
-        color: var(--accent);
-        letter-spacing: 0.05em;
-      }
-
-      .exp-org {
-        font-size: 13px;
-        color: var(--muted);
-        margin-bottom: 6px;
-        font-family: var(--mono);
-      }
-
-      .exp-promo {
-        font-size: 13px;
-        color: var(--fg-dim);
-        font-style: italic;
-        margin-bottom: 18px;
-        line-height: 1.6;
-        padding-left: 14px;
-        border-left: 2px solid var(--accent-soft);
-      }
-
-      html[dir='rtl'] .exp-promo {
-        padding-left: 0;
-        padding-right: 14px;
-        border-left: none;
-        border-right: 2px solid var(--accent-soft);
-      }
-
-      .exp-subhead {
-        font-family: var(--mono);
-        font-size: 10px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-top: 22px;
-        margin-bottom: 10px;
-        font-weight: 500;
-      }
-
-      html[dir='rtl'] .exp-subhead {
-        font-family: var(--fa-sans);
-        font-size: 11px;
-        letter-spacing: 0;
-      }
-
-      .exp-list {
-        list-style: none;
-      }
-
-      .exp-list li {
-        font-size: 14px;
-        line-height: 1.7;
-        color: var(--fg-dim);
-        padding-left: 20px;
-        position: relative;
-        margin-bottom: 6px;
-      }
-
-      html[dir='rtl'] .exp-list li {
-        padding-left: 0;
-        padding-right: 20px;
-      }
-
-      .exp-list li::before {
-        content: '—';
-        position: absolute;
-        left: 0;
-        color: var(--accent);
-        font-family: var(--mono);
-      }
-
-      html[dir='rtl'] .exp-list li::before {
-        left: auto;
-        right: 0;
-      }
-
-      /* Project cards (inside experience) */
-      .project-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 18px 22px;
-        margin-bottom: 10px;
-        transition: all 0.25s;
-      }
-
-      .project-card:hover {
-        background: var(--card-hover);
-        border-color: var(--border-bright);
-        transform: translateY(-2px);
-      }
-
-      .project-card h5 {
-        font-family: var(--serif);
-        font-size: 17px;
-        font-weight: 500;
-        color: var(--fg);
-        margin-bottom: 6px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      html[dir='rtl'] .project-card h5 {
-        font-family: var(--fa-sans);
-        font-weight: 700;
-        font-size: 16px;
-      }
-
-      .project-card h5 .tag {
-        font-family: var(--mono);
-        font-size: 9px;
-        letter-spacing: 0.15em;
-        color: var(--accent);
-        background: var(--accent-soft);
-        padding: 3px 8px;
-        border-radius: 3px;
-        font-weight: 500;
-      }
-
-      .project-card p {
-        font-size: 13px;
-        color: var(--fg-dim);
-        line-height: 1.65;
-        margin-bottom: 4px;
-      }
-
-      .tech-stack {
-        font-family: var(--mono);
-        font-size: 11px;
-        color: var(--muted);
-        margin-top: 14px;
-        padding-top: 12px;
-        border-top: 1px dashed var(--border);
-        letter-spacing: 0.02em;
-      }
-
-      .tech-stack strong {
-        color: var(--accent);
-        font-weight: 500;
-      }
-
-      /* Knowledge grid */
-      .knowledge-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-        gap: 8px;
-      }
-
-      .knowledge-item {
-        font-family: var(--mono);
-        font-size: 11.5px;
-        padding: 11px 14px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        color: var(--fg-dim);
-        transition: all 0.2s;
-        text-align: center;
-      }
-
-      html[dir='rtl'] .knowledge-item {
-        font-family: var(--fa-sans);
-        font-size: 12.5px;
-      }
-
-      .knowledge-item:hover {
-        color: var(--accent);
-        border-color: var(--accent);
-        background: var(--accent-soft);
-        transform: translateY(-2px);
-      }
-
-      /* === Print button === */
-      .print-btn {
-        position: fixed;
-        bottom: 28px;
-        right: 28px;
-        z-index: 100;
-        background: var(--accent);
-        color: #0d0f12;
-        border: none;
-        padding: 12px 22px;
-        border-radius: 999px;
-        font-family: var(--mono);
-        font-size: 11.5px;
-        font-weight: 500;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        box-shadow: 0 8px 24px rgba(212, 162, 76, 0.35);
-        transition: all 0.25s;
-      }
-
-      .print-btn:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 28px rgba(212, 162, 76, 0.45);
-      }
-
-      .print-btn svg {
-        width: 14px;
-        height: 14px;
-      }
-
-      /* === Responsive === */
-      @media (max-width: 960px) {
-        .layout {
-          grid-template-columns: 1fr;
-          gap: 48px;
-        }
-        aside {
-          position: static;
-        }
-        .header {
-          grid-template-columns: 1fr;
-          gap: 32px;
-        }
-        .contact-block {
-          text-align: left;
-        }
-        html[dir='rtl'] .contact-block {
-          text-align: right;
-        }
-      }
-
-      @media (max-width: 640px) {
-        .page {
-          padding: 80px 20px 60px;
-        }
-        .lang-toggle {
-          top: 16px;
-          right: 16px;
-        }
-        .main-section h2 {
-          font-size: 28px;
-        }
-        .exp-header {
-          flex-direction: column;
-          gap: 4px;
-        }
-        .knowledge-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-
-      /* === Animations === */
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .header {
-        animation: fadeUp 0.7s ease-out;
-      }
-      .layout > * {
-        animation: fadeUp 0.8s ease-out backwards;
-      }
-      .layout > *:nth-child(1) {
-        animation-delay: 0.15s;
-      }
-      .layout > *:nth-child(2) {
-        animation-delay: 0.3s;
-      }
-
-      /* === Print === */
-      @media print {
-        body {
-          background: white;
-          color: black;
-          font-size: 11px;
-        }
-        body::before,
-        body::after {
-          display: none;
-        }
-        .lang-toggle,
-        .print-btn {
-          display: none !important;
-        }
-        .page {
-          max-width: 100%;
-          padding: 0;
-        }
-        .layout {
-          grid-template-columns: 220px 1fr;
-          gap: 24px;
-        }
-        .card,
-        .project-card,
-        .info-card {
-          background: #f8f8f8;
-          border: 1px solid #ddd;
-        }
-        .skill-tag {
-          background: #f0f0f0;
-          border: 1px solid #ddd;
-          color: #333;
-        }
-        .name {
-          color: #000;
-        }
-        .name em {
-          color: #8a6d2a;
-        }
-        .main-section h2,
-        .exp-title,
-        .project-card h5 {
-          color: #000;
-        }
-        .summary-text,
-        .exp-list li,
-        .project-card p {
-          color: #222;
-        }
-        .eyebrow,
-        .exp-meta,
-        .section-label .num,
-        .skill-group h4,
-        .exp-subhead {
-          color: #8a6d2a;
-        }
-        .experience-item,
-        .experience-item::before {
-          border-color: #999;
-        }
-        html[dir='rtl'] .lang-en,
-        html[dir='ltr'] .lang-fa {
-          display: none !important;
-        }
-      }
-    </style>
+    <link
+      rel="stylesheet"
+      href="styles.css"
+    />
   </head>
   <body>
     <!-- Language toggle -->
@@ -946,12 +36,12 @@
       aria-label="Language selector"
     >
       <button
-        class="active"
         data-lang="en"
         aria-label="English"
         >EN</button
       >
       <button
+        class="active"
         data-lang="fa"
         aria-label="Persian"
         >فا</button
@@ -992,7 +82,7 @@
             <div class="title-row">
               <span>Frontend Team Lead</span>
               <span>Full-Stack Developer</span>
-              <span>ASP.NET Core &amp; Angular</span>
+              <span>Next.js &amp; Angular</span>
             </div>
           </div>
           <div class="contact-block">
@@ -1027,9 +117,9 @@
               <div class="skill-group">
                 <h4>Frontend</h4>
                 <div class="skill-tags">
+                  <span class="skill-tag">Next.js</span>
                   <span class="skill-tag">Angular</span>
                   <span class="skill-tag">React</span>
-                  <span class="skill-tag">Next.js</span>
                   <span class="skill-tag">TypeScript</span>
                   <span class="skill-tag">JavaScript (ES6+)</span>
                   <span class="skill-tag">HTML5</span>
@@ -1143,18 +233,18 @@
                 Software Engineer with
                 <strong>3.5 years of professional experience</strong> designing
                 and developing modern web applications across frontend and
-                backend technologies. Experienced in React, Next.js, NestJS,
-                ASP.NET Core, Angular, MongoDB, and PostgreSQL. Currently
-                serving as a <strong>Frontend Team Lead</strong>, leading
-                development initiatives while actively contributing to backend
-                services and system architecture. Strong understanding of Clean
-                Architecture, Domain-Driven Design (DDD), CQRS, RESTful APIs,
-                dependency injection, and scalable application design. Proven
-                track record of delivering CRM systems, accounting platforms,
-                e-commerce solutions, educational platforms, and real-time
-                applications in both freelance and corporate environments.
-                Passionate about software architecture, backend engineering, and
-                building maintainable enterprise systems.
+                backend technologies. Experienced in Next.js, React, Angular,
+                NestJS, ASP.NET Core, MongoDB, and PostgreSQL. Currently serving
+                as a <strong>Frontend Team Lead</strong>, leading development
+                initiatives while actively contributing to backend services and
+                system architecture. Strong understanding of Clean Architecture,
+                Domain-Driven Design (DDD), CQRS, RESTful APIs, dependency
+                injection, and scalable application design. Proven track record
+                of delivering CRM systems, accounting platforms, e-commerce
+                solutions, educational platforms, and real-time applications in
+                both freelance and corporate environments. Passionate about
+                software architecture, backend engineering, and building
+                maintainable enterprise systems.
               </p>
             </section>
 
@@ -1252,7 +342,7 @@
                     SEO-friendly user experiences.</p
                   >
                   <div class="tech-stack"
-                    ><strong>Stack:</strong> Angular · React · Next.js · NestJS
+                    ><strong>Stack:</strong> Next.js · Angular · React · NestJS
                     · ASP.NET Core · TypeScript · MongoDB · PostgreSQL</div
                   >
                 </div>
@@ -1389,7 +479,7 @@
             <div class="title-row">
               <span>لید تیم فرانت‌اند</span>
               <span>توسعه‌دهنده فول‌استک</span>
-              <span>توسعه‌دهنده ASP.NET Core و Angular</span>
+              <span>توسعه‌دهنده Next.js و Angular</span>
             </div>
           </div>
           <div class="contact-block">
@@ -1424,9 +514,9 @@
               <div class="skill-group">
                 <h4>فرانت‌اند</h4>
                 <div class="skill-tags">
+                  <span class="skill-tag">Next.js</span>
                   <span class="skill-tag">Angular</span>
                   <span class="skill-tag">React</span>
-                  <span class="skill-tag">Next.js</span>
                   <span class="skill-tag">TypeScript</span>
                   <span class="skill-tag">JavaScript (ES6+)</span>
                   <span class="skill-tag">HTML5</span>
@@ -1535,13 +625,13 @@
               <p class="summary-text">
                 مهندس نرم‌افزار با <strong>۳.۵ سال تجربه حرفه‌ای</strong> در
                 طراحی و توسعه برنامه‌های کاربردی وب مدرن در حوزه فناوری‌های
-                فرانت‌اند و بک‌اند. دارای تجربه در React، Next.js، NestJS،
-                ASP.NET Core، Angular، MongoDB و PostgreSQL. در حال حاضر به
-                عنوان <strong>لید تیم فرانت‌اند</strong>، ابتکارات توسعه را
-                رهبری کرده و همزمان در خدمات بک‌اند و معماری سیستم مشارکت فعال
-                دارم. درک قوی از معماری تمیز، طراحی مبتنی بر دامنه (DDD)، CQRS،
-                APIهای RESTful، تزریق وابستگی و طراحی برنامه‌های مقیاس‌پذیر.
-                سابقه اثبات‌شده در تحویل سیستم‌های CRM، پلتفرم‌های حسابداری،
+                فرانت‌اند و بک‌اند. دارای تجربه در Next.js، React، Angular،
+                NestJS، ASP.NET Core، MongoDB و PostgreSQL. در حال حاضر به عنوان
+                <strong>لید تیم فرانت‌اند</strong>، ابتکارات توسعه را رهبری کرده
+                و همزمان در خدمات بک‌اند و معماری سیستم مشارکت فعال دارم. درک
+                قوی از معماری تمیز، طراحی مبتنی بر دامنه (DDD)، CQRS، APIهای
+                RESTful، تزریق وابستگی و طراحی برنامه‌های مقیاس‌پذیر. سابقه
+                اثبات‌شده در تحویل سیستم‌های CRM، پلتفرم‌های حسابداری،
                 راه‌حل‌های تجارت الکترونیک، پلتفرم‌های آموزشی و برنامه‌های
                 بلادرنگ در محیط‌های فریلنس و شرکتی. علاقه‌مند به معماری
                 نرم‌افزار، مهندسی بک‌اند و ساخت سیستم‌های سازمانی قابل نگهداری.
@@ -1558,7 +648,7 @@
                   >
                   <span class="exp-meta">۱۴۰۴ — اکنون</span>
                 </div>
-                <div class="exp-org">پولستار · ایران</div>
+                <div class="exp-org">پل ستار · ایران</div>
                 <p class="exp-promo"
                   >بر اساس عملکرد قوی، سرعت تحویل و مشارکت‌های فنی از
                   توسعه‌دهنده فرانت‌اند به لید تیم فرانت‌اند ارتقا یافتم.</p
@@ -1744,32 +834,6 @@
       </div>
     </div>
 
-    <script>
-      // Language toggle
-      const buttons = document.querySelectorAll('.lang-toggle button');
-      const html = document.documentElement;
-
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const lang = btn.dataset.lang;
-          buttons.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-
-          if (lang === 'fa') {
-            html.setAttribute('dir', 'rtl');
-            html.setAttribute('lang', 'fa');
-          } else {
-            html.setAttribute('dir', 'ltr');
-            html.setAttribute('lang', 'en');
-          }
-
-          // Smooth scroll back to top on language switch
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-
-      // Respect system preference on load (optional, but default to EN)
-      // Default is EN as set in HTML
-    </script>
+    <script src="script.js"></script>
   </body>
 </html>
