@@ -400,7 +400,6 @@ html[dir='rtl'] .contact-block a:hover {
 html[dir='rtl'] .contact-block a[href^="tel:"] {
   direction: ltr;
   unicode-bidi: isolate;
-  text-align: right;
 }
 
 .contact-block a[href^="tel:"] {
@@ -625,6 +624,11 @@ html[dir='rtl'] .main-section h2 {
 
 html[dir='rtl'] .summary-text {
   font-size: 15px;
+}
+
+html[dir='rtl'] .summary-text bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .summary-text strong {
