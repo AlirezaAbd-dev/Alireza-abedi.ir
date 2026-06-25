@@ -203,80 +203,38 @@
       as="image"
     />
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          screens: {
-            xs: '380px',
-            sm: '640px',
-            md: '768px',
-            lg: '960px',
-            xl: '1280px',
-            '2xl': '1536px',
-          },
-          extend: {
-            colors: {
-              surface: { DEFAULT: 'var(--bg)', soft: 'var(--bg-soft)' },
-              panel: { DEFAULT: 'var(--card)', hover: 'var(--card-hover)' },
-              fg: { DEFAULT: 'var(--fg)', dim: 'var(--fg-dim)' },
-              muted: { DEFAULT: 'var(--muted)', dim: 'var(--muted-dim)' },
-              accent: {
-                DEFAULT: 'var(--accent)',
-                bright: 'var(--accent-bright)',
-                soft: 'var(--accent-soft)',
-              },
-              edge: {
-                DEFAULT: 'var(--border)',
-                bright: 'var(--border-bright)',
-              },
-            },
-            fontFamily: {
-              serif: ['Fraunces', 'Georgia', 'serif'],
-              sans: ['Inter', 'system-ui', 'sans-serif'],
-              mono: ['JetBrains Mono', 'monospace'],
-              'fa-sans': ['Vazirmatn', 'sans-serif'],
-            },
-          },
-        },
-      };
-    </script>
-
     <link
       rel="stylesheet"
       href="styles.css"
     />
   </head>
-  <body
-    class="bg-surface text-fg font-sans text-[15px] leading-relaxed min-h-screen relative overflow-x-hidden antialiased"
-  >
+  <body>
     <!-- Language toggle -->
-    <div class="fixed top-6 right-6 z-50 flex items-center gap-2.5">
+    <div class="controls-bar">
       <div
-        class="lang-toggle flex bg-[var(--controls-bg)] border border-edge-bright rounded-full p-1 backdrop-blur-xl shadow-2xl"
+        class="lang-toggle"
         role="group"
         aria-label="Language selector"
       >
         <button
           data-lang="en"
           aria-label="English"
-          class="bg-transparent border-none text-muted font-mono text-xs font-medium tracking-widest px-4 py-2 rounded-full cursor-pointer transition-all duration-300 hover:text-fg"
           >EN</button
         >
         <button
-          class="active bg-transparent border-none text-muted font-mono text-xs font-medium tracking-widest px-4 py-2 rounded-full cursor-pointer transition-all duration-300 hover:text-fg"
+          class="active"
           data-lang="fa"
           aria-label="Persian"
           >فا</button
         >
       </div>
       <button
-        class="theme-toggle bg-[var(--controls-bg)] border border-edge-bright rounded-full w-[38px] h-[38px] flex items-center justify-center cursor-pointer backdrop-blur-xl shadow-2xl transition-all duration-300 text-muted hover:text-accent hover:border-accent"
+        class="theme-toggle"
         id="theme-toggle"
         aria-label="Toggle dark/light mode"
       >
         <svg
-          class="icon-sun w-4 h-4"
+          class="icon-sun"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -292,7 +250,7 @@
           />
         </svg>
         <svg
-          class="icon-moon w-4 h-4"
+          class="icon-moon"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -305,12 +263,11 @@
 
     <!-- Print button -->
     <button
-      class="print-btn fixed bottom-7 right-7 z-50 bg-accent text-[#0d0f12] border-none py-3 px-[22px] rounded-full font-mono text-[11.5px] font-medium tracking-[0.08em] uppercase cursor-pointer flex items-center gap-2 shadow-[0_8px_24px_rgba(212,162,76,0.35)] transition-all duration-[250ms] hover:-translate-y-[3px] hover:shadow-[0_12px_28px_rgba(212,162,76,0.45)] max-sm:bottom-5 max-sm:right-5 max-sm:py-2.5 max-sm:px-[18px] max-sm:text-[10px] max-sm:gap-1.5"
+      class="print-btn"
       onclick="window.print()"
       aria-label="Print resume"
     >
       <svg
-        class="w-3.5 h-3.5 max-sm:w-3 max-sm:h-3"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -324,7 +281,7 @@
     </button>
 
     <div
-      class="page relative z-10 max-w-[1240px] mx-auto py-14 px-10 pb-[100px] max-sm:py-[72px] max-sm:px-4 max-sm:pb-20 max-xs:py-[68px] max-xs:px-3 max-xs:pb-[70px]"
+      class="page"
     >
       <!-- ============================================ -->
       <!-- ENGLISH VERSION -->
@@ -334,16 +291,16 @@
         dir="ltr"
       >
         <header
-          class="header grid grid-cols-[1fr_auto] items-end gap-12 pb-11 mb-14 border-b border-edge relative max-lg:grid-cols-1 max-lg:gap-7 max-sm:pb-8 max-sm:mb-10"
+          class="header"
         >
           <div
-            class="header-content flex items-center gap-9 max-lg:flex-col max-lg:items-start"
+            class="header-content"
           >
-            <div class="avatar-wrapper shrink-0">
+            <div class="avatar-wrapper">
               <img
                 src="avatar.png"
                 alt="Alireza Abedi"
-                class="avatar w-[120px] h-[120px] rounded-full object-cover border-2 border-accent shadow-[0_0_24px_rgba(212,162,76,0.2)] transition-shadow hover:shadow-[0_0_36px_rgba(212,162,76,0.35)] max-lg:w-[100px] max-lg:h-[100px] max-sm:w-20 max-sm:h-20 max-xs:w-[68px] max-xs:h-[68px]"
+                class="avatar"
                 width="120"
                 height="120"
                 loading="eager"
@@ -352,16 +309,16 @@
             </div>
             <div class="name-block">
               <div
-                class="eyebrow inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.2em] text-accent uppercase mb-[18px] max-sm:text-[10px] max-sm:mb-3.5"
+                class="eyebrow"
                 >Available for Remote · Guilan, Iran</div
               >
               <h1
-                class="name font-serif font-light text-[clamp(48px,7.5vw,104px)] leading-[0.95] tracking-[-0.035em] text-fg mb-[22px] max-sm:mb-4 max-xs:text-[clamp(32px,10vw,48px)]"
+                class="name"
                 >Alireza
-                <em class="italic font-medium text-accent">Abedi</em></h1
+                <em>Abedi</em></h1
               >
               <div
-                class="title-row flex flex-wrap gap-[6px_14px] text-sm text-fg-dim font-normal max-sm:text-[13px] max-sm:gap-[4px_10px] max-xs:text-xs max-xs:gap-[3px_8px]"
+                class="title-row"
               >
                 <span>Frontend Team Lead</span>
                 <span>Full-Stack Developer</span>
@@ -370,329 +327,329 @@
             </div>
           </div>
           <div
-            class="contact-block text-right text-[13px] min-w-[220px] max-lg:text-left max-lg:min-w-0 max-lg:w-full max-sm:text-xs"
+            class="contact-block"
           >
             <span
-              class="contact-label font-mono text-muted text-[10px] tracking-[0.2em] uppercase block mb-2"
+              class="contact-label"
               >Contact</span
             >
             <a
               href="mailto:alireza.abedi9310@gmail.com"
-              class="contact-link block text-fg-dim no-underline py-[3px] transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-accent font-mono text-[11.5px] tracking-[0.01em] hover:-translate-x-[3px] max-sm:text-[11px]"
+              class="contact-link"
               >alireza.abedi9310@gmail.com</a
             >
             <a
               href="tel:+989115584629"
-              class="contact-link block text-fg-dim no-underline py-[3px] transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-accent font-mono text-[11.5px] tracking-[0.01em] hover:-translate-x-[3px] max-sm:text-[11px]"
+              class="contact-link"
               >+98 911 558 4629</a
             >
             <a
               href="https://www.linkedin.com/in/alireza-abedi-714280235"
               target="_blank"
               rel="noopener"
-              class="contact-link block text-fg-dim no-underline py-[3px] transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-accent font-mono text-[11.5px] tracking-[0.01em] hover:-translate-x-[3px] max-sm:text-[11px]"
+              class="contact-link"
               >linkedin.com/in/alireza-abedi</a
             >
             <a
               href="https://github.com/AlirezaAbd-dev"
               target="_blank"
               rel="noopener"
-              class="contact-link block text-fg-dim no-underline py-[3px] transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-accent font-mono text-[11.5px] tracking-[0.01em] hover:-translate-x-[3px] max-sm:text-[11px]"
+              class="contact-link"
               >github.com/AlirezaAbd-dev</a
             >
           </div>
         </header>
 
         <div
-          class="layout grid grid-cols-[280px_1fr] gap-16 max-lg:grid-cols-1 max-lg:gap-12"
+          class="layout"
         >
           <!-- SIDEBAR -->
-          <aside class="max-lg:static sticky top-8 self-start">
-            <div class="sidebar-section mb-11">
+          <aside class="sidebar">
+            <div class="sidebar-section">
               <div
-                class="section-label flex items-baseline gap-3 font-mono text-[11px] tracking-[0.2em] text-muted uppercase mb-[22px] pb-3.5 border-b border-edge"
-                ><span class="num text-accent font-medium">01</span> Technical
+                class="section-label"
+                ><span class="section-num">01</span> Technical
                 Skills</div
               >
 
-              <div class="skill-group mb-[22px] last:mb-0">
+              <div class="skill-group">
                 <h4
-                  class="skill-group-title font-sans text-[11px] tracking-[0.12em] text-accent uppercase mb-3 font-semibold"
+                  class="skill-group-title"
                   >Frontend</h4
                 >
-                <div class="skill-tags flex flex-wrap gap-1.5">
+                <div class="skill-tags">
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >Next.js</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >Angular</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >React</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >TypeScript</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >JavaScript (ES6+)</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >HTML5</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >CSS3</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >Tailwind CSS</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >Responsive Design</span
                   >
                 </div>
               </div>
 
-              <div class="skill-group mb-[22px] last:mb-0">
+              <div class="skill-group">
                 <h4
-                  class="skill-group-title font-sans text-[11px] tracking-[0.12em] text-accent uppercase mb-3 font-semibold"
+                  class="skill-group-title"
                   >Backend</h4
                 >
-                <div class="skill-tags flex flex-wrap gap-1.5">
+                <div class="skill-tags">
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >ASP.NET Core</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >C#</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >NestJS</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >Node.js</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >Express.js</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >REST API</span
                   >
                 </div>
               </div>
 
-              <div class="skill-group mb-[22px] last:mb-0">
+              <div class="skill-group">
                 <h4
-                  class="skill-group-title font-sans text-[11px] tracking-[0.12em] text-accent uppercase mb-3 font-semibold"
+                  class="skill-group-title"
                   >Databases</h4
                 >
-                <div class="skill-tags flex flex-wrap gap-1.5">
+                <div class="skill-tags">
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >PostgreSQL</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >MongoDB</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >Entity Framework Core</span
                   >
                 </div>
               </div>
 
-              <div class="skill-group mb-[22px] last:mb-0">
+              <div class="skill-group">
                 <h4
-                  class="skill-group-title font-sans text-[11px] tracking-[0.12em] text-accent uppercase mb-3 font-semibold"
+                  class="skill-group-title"
                   >Architecture &amp; Design</h4
                 >
-                <div class="skill-tags flex flex-wrap gap-1.5">
+                <div class="skill-tags">
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >Clean Architecture</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >DDD</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >CQRS</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >Dependency Injection</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >Repository Pattern</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >SOLID</span
                   >
                 </div>
               </div>
 
-              <div class="skill-group mb-[22px] last:mb-0">
+              <div class="skill-group">
                 <h4
-                  class="skill-group-title font-sans text-[11px] tracking-[0.12em] text-accent uppercase mb-3 font-semibold"
+                  class="skill-group-title"
                   >Messaging &amp; Infrastructure</h4
                 >
-                <div class="skill-tags flex flex-wrap gap-1.5">
+                <div class="skill-tags">
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >RabbitMQ</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >Git</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >GitHub</span
                   >
                   <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
+                    class="skill-tag"
                     >CI/CD</span
                   >
                 </div>
               </div>
             </div>
 
-            <div class="sidebar-section mb-11">
+            <div class="sidebar-section">
               <div
-                class="section-label flex items-baseline gap-3 font-mono text-[11px] tracking-[0.2em] text-muted uppercase mb-[22px] pb-3.5 border-b border-edge"
-                ><span class="num text-accent font-medium">02</span>
+                class="section-label"
+                ><span class="section-num">02</span>
                 Languages</div
               >
               <div
-                class="info-card bg-panel border border-edge rounded-lg px-[18px] py-4 mb-3 transition-all duration-300"
+                class="info-card"
               >
                 <h4
-                  class="info-card-title font-mono text-[10px] tracking-[0.18em] text-accent uppercase mb-2.5 font-medium"
+                  class="info-card-title"
                   >Persian</h4
                 >
                 <div
-                  class="big font-serif text-[15px] text-fg font-medium max-xs:text-[13px]"
+                  class="big"
                   >Native</div
                 >
               </div>
               <div
-                class="info-card bg-panel border border-edge rounded-lg px-[18px] py-4 mb-3 transition-all duration-300"
+                class="info-card"
               >
                 <h4
-                  class="info-card-title font-mono text-[10px] tracking-[0.18em] text-accent uppercase mb-2.5 font-medium"
+                  class="info-card-title"
                   >English</h4
                 >
                 <div
-                  class="big font-serif text-[15px] text-fg font-medium max-xs:text-[13px]"
+                  class="big"
                   >Professional Working</div
                 >
-                <p class="muted font-mono text-[11.5px] text-muted mt-1"
+                <p class="muted"
                   >Proficiency</p
                 >
               </div>
             </div>
 
-            <div class="sidebar-section mb-11">
+            <div class="sidebar-section">
               <div
-                class="section-label flex items-baseline gap-3 font-mono text-[11px] tracking-[0.2em] text-muted uppercase mb-[22px] pb-3.5 border-b border-edge"
-                ><span class="num text-accent font-medium">03</span>
+                class="section-label"
+                ><span class="section-num">03</span>
                 Education</div
               >
               <div
-                class="info-card bg-panel border border-edge rounded-lg px-[18px] py-4 mb-3 transition-all duration-300"
+                class="info-card"
               >
                 <h4
-                  class="info-card-title font-mono text-[10px] tracking-[0.18em] text-accent uppercase mb-2.5 font-medium"
+                  class="info-card-title"
                   >Bachelor's Degree</h4
                 >
                 <div
-                  class="big font-serif text-[15px] text-fg font-medium max-xs:text-[13px]"
+                  class="big"
                   >Shahid Chamran Rasht</div
                 >
                 <p
-                  class="text-[12.5px] text-fg-dim leading-[1.55] max-xs:text-[11.5px]"
+                  class="edu-detail"
                   >Graduation Year: 2025</p
                 >
-                <p class="muted font-mono text-[11.5px] text-muted mt-1"
+                <p class="muted"
                   >University</p
                 >
               </div>
               <div
-                class="info-card bg-panel border border-edge rounded-lg px-[18px] py-4 mb-3 transition-all duration-300"
+                class="info-card"
               >
                 <h4
-                  class="info-card-title font-mono text-[10px] tracking-[0.18em] text-accent uppercase mb-2.5 font-medium"
+                  class="info-card-title"
                   >Master's Degree</h4
                 >
                 <div
-                  class="big font-serif text-[15px] text-fg font-medium max-xs:text-[13px]"
+                  class="big"
                   >Islamic Azad University, Rasht</div
                 >
                 <p
-                  class="text-[12.5px] text-fg-dim leading-[1.55] max-xs:text-[11.5px]"
+                  class="edu-detail"
                   >Software Engineering</p
                 >
-                <p class="muted font-mono text-[11.5px] text-muted mt-1"
+                <p class="muted"
                   >In Progress</p
                 >
               </div>
             </div>
 
-            <div class="sidebar-section mb-11">
+            <div class="sidebar-section">
               <div
-                class="section-label flex items-baseline gap-3 font-mono text-[11px] tracking-[0.2em] text-muted uppercase mb-[22px] pb-3.5 border-b border-edge"
-                ><span class="num text-accent font-medium">04</span>
+                class="section-label"
+                ><span class="section-num">04</span>
                 Experience</div
               >
               <div
-                class="info-card bg-panel border border-edge rounded-lg px-[18px] py-4 mb-3 transition-all duration-300"
+                class="info-card"
               >
                 <div
-                  class="stat-row flex justify-between items-baseline py-2.5 border-b border-dashed border-edge last:border-b-0"
+                  class="stat-row"
                 >
                   <span
-                    class="stat-num font-serif text-[22px] text-accent font-medium"
+                    class="stat-num"
                     >3.5</span
                   >
-                  <span class="stat-label text-[11.5px] text-fg-dim text-right"
+                  <span class="stat-label"
                     >Years professional<br />software development</span
                   >
                 </div>
                 <div
-                  class="stat-row flex justify-between items-baseline py-2.5 border-b border-dashed border-edge last:border-b-0"
+                  class="stat-row"
                 >
                   <span
-                    class="stat-num font-serif text-[22px] text-accent font-medium"
+                    class="stat-num"
                     >1</span
                   >
-                  <span class="stat-label text-[11.5px] text-fg-dim text-right"
+                  <span class="stat-label"
                     >Year corporate<br />development</span
                   >
                 </div>
                 <div
-                  class="stat-row flex justify-between items-baseline py-2.5 border-b border-dashed border-edge last:border-b-0"
+                  class="stat-row"
                 >
                   <span
-                    class="stat-num font-serif text-[22px] text-accent font-medium"
+                    class="stat-num"
                     >2.5</span
                   >
-                  <span class="stat-label text-[11.5px] text-fg-dim text-right"
+                  <span class="stat-label"
                     >Years freelance<br />full-stack work</span
                   >
                 </div>
@@ -702,27 +659,26 @@
 
           <!-- MAIN -->
           <main>
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >01</span
                 >
                 Professional Summary</h2
               >
               <p
-                class="summary-text text-base leading-[1.75] text-fg-dim max-w-[68ch] max-sm:text-sm max-xs:text-[13px]"
+                class="summary-text"
               >
                 Software Engineer with
-                <strong class="text-fg font-medium"
+                <strong
                   >3.5 years of professional experience</strong
                 >
                 designing and developing modern web applications across frontend
                 and backend technologies. Experienced in Next.js, React,
                 Angular, NestJS, ASP.NET Core, MongoDB, and PostgreSQL.
                 Currently serving as a
-                <strong class="text-fg font-medium">Frontend Team Lead</strong>,
+                <strong>Frontend Team Lead</strong>,
                 leading development initiatives while actively contributing to
                 backend services and system architecture. Strong understanding
                 of Clean Architecture, Domain-Driven Design (DDD), CQRS, RESTful
@@ -735,35 +691,31 @@
               </p>
             </section>
 
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >02</span
                 >
                 Key Achievements</h2
               >
-              <ul class="exp-list list-none">
+              <ul class="exp-list">
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >Promoted from Frontend Developer to
-                  <strong class="text-fg font-medium"
+                  <strong
                     >Frontend Team Lead within 4 months</strong
                   >
                   based on performance and delivery speed.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >Delivered
-                  <strong class="text-fg font-medium"
+                  <strong
                     >10+ projects on time</strong
                   >
                   across corporate and freelance environments.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
-                  ><strong class="text-fg font-medium"
+                  ><strong
                     >Mentored 2 mid-level developers</strong
                   >, helping them grow their technical skills and contribution
                   capacity.</li
@@ -771,89 +723,84 @@
               </ul>
             </section>
 
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >03</span
                 >
                 Professional Experience</h2
               >
 
               <article
-                class="experience-item mb-11 pl-7 border-l border-edge relative max-sm:pl-5 max-sm:mb-8"
+                class="experience-item"
               >
                 <div
-                  class="exp-header flex justify-between items-baseline flex-wrap gap-2 mb-1 max-sm:flex-col max-sm:gap-1"
+                  class="exp-header"
                 >
                   <h3
-                    class="exp-title font-serif text-[22px] font-medium text-fg tracking-[-0.01em] max-sm:text-lg"
+                    class="exp-title"
                     >Frontend Team Lead / Full-Stack Developer</h3
                   >
                   <span
-                    class="exp-meta font-mono text-xs text-accent tracking-[0.05em]"
+                    class="exp-meta"
                     >2025 — Present</span
                   >
                 </div>
-                <div class="exp-org text-[13px] text-muted mb-1.5 font-mono"
+                <div class="exp-org"
                   >Poulstar · Iran</div
                 >
                 <p
-                  class="exp-promo text-[13px] text-fg-dim italic mb-[18px] leading-relaxed pl-3.5 border-l-2 border-accent-soft"
+                  class="exp-promo"
                   >Promoted from Frontend Developer to Frontend Team Lead based
                   on strong performance, delivery speed, and technical
                   contributions.</p
                 >
 
                 <div
-                  class="exp-subhead font-mono text-[10px] tracking-[0.18em] text-accent uppercase mt-[22px] mb-2.5 font-medium max-xs:text-[11px]"
+                  class="exp-subhead"
                   >Key Contributions</div
                 >
-                <ul class="exp-list list-none">
+                <ul class="exp-list">
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Led frontend development initiatives and coordinated
                     implementation across multiple products.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Designed and developed large-scale business applications
                     used internally by company operations.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Collaborated closely with backend teams to define APIs and
                     improve development workflows.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Participated in architecture and technical decision-making
                     processes.</li
                   >
                 </ul>
 
                 <div
-                  class="exp-subhead font-mono text-[10px] tracking-[0.18em] text-accent uppercase mt-[22px] mb-2.5 font-medium max-xs:text-[11px]"
+                  class="exp-subhead"
                   >Major Projects</div
                 >
 
                 <div
-                  class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                  class="project-card"
                 >
                   <h5
-                    class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                    class="project-title"
                     >CRM Platform
                     <span
-                      class="project-tag font-mono text-[9px] tracking-[0.15em] text-accent bg-accent-soft py-[3px] px-2 rounded-[3px] font-medium"
+                      class="project-tag"
                       >Internal</span
                     ></h5
                   >
                   <p
-                    class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                    class="project-desc"
                     >Developed key frontend modules and user interfaces. Built
                     backend services using NestJS and MongoDB.
-                    <strong class="text-fg font-medium"
+                    <strong
                       >Reduced manual data entry by 70%</strong
                     >
                     through automated workflows and streamlined data
@@ -862,18 +809,18 @@
                 </div>
 
                 <div
-                  class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                  class="project-card"
                 >
                   <h5
-                    class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                    class="project-title"
                     >Accounting System
                     <span
-                      class="project-tag font-mono text-[9px] tracking-[0.15em] text-accent bg-accent-soft py-[3px] px-2 rounded-[3px] font-medium"
+                      class="project-tag"
                       >Enterprise</span
                     ></h5
                   >
                   <p
-                    class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                    class="project-desc"
                     >Developed a complete accounting management panel. Created
                     reusable frontend architecture and component structures.
                     Improved usability and maintainability of business-critical
@@ -882,18 +829,18 @@
                 </div>
 
                 <div
-                  class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                  class="project-card"
                 >
                   <h5
-                    class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                    class="project-title"
                     >Educational Content Platform
                     <span
-                      class="project-tag font-mono text-[9px] tracking-[0.15em] text-accent bg-accent-soft py-[3px] px-2 rounded-[3px] font-medium"
+                      class="project-tag"
                       >Product</span
                     ></h5
                   >
                   <p
-                    class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                    class="project-desc"
                     >Built a video management and course administration system.
                     Developed interfaces for managing educational content and
                     student access.</p
@@ -901,18 +848,18 @@
                 </div>
 
                 <div
-                  class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                  class="project-card"
                 >
                   <h5
-                    class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                    class="project-title"
                     >Interactive Learning Game
                     <span
-                      class="project-tag font-mono text-[9px] tracking-[0.15em] text-accent bg-accent-soft py-[3px] px-2 rounded-[3px] font-medium"
+                      class="project-tag"
                       >Full-Stack</span
                     ></h5
                   >
                   <p
-                    class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                    class="project-desc"
                     >Designed and developed an educational game using Next.js.
                     Implemented backend services with NestJS and MongoDB.
                     Integrated game experiences into learning workflows to
@@ -921,25 +868,25 @@
                 </div>
 
                 <div
-                  class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                  class="project-card"
                 >
                   <h5
-                    class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                    class="project-title"
                     >Marketing &amp; Campaign Websites
                     <span
-                      class="project-tag font-mono text-[9px] tracking-[0.15em] text-accent bg-accent-soft py-[3px] px-2 rounded-[3px] font-medium"
+                      class="project-tag"
                       >Web</span
                     ></h5
                   >
                   <p
-                    class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                    class="project-desc"
                     >Developed landing pages and campaign websites for company
                     marketing initiatives. Delivered responsive, optimized, and
                     SEO-friendly user experiences.</p
                   >
                   <div
-                    class="tech-stack font-mono text-[11px] text-muted mt-3.5 pt-3 border-t border-dashed border-edge tracking-[0.02em] max-xs:text-[10px]"
-                    ><strong class="text-accent font-medium">Stack:</strong>
+                    class="tech-stack"
+                    ><strong>Stack:</strong>
                     Next.js · Angular · React · NestJS · ASP.NET Core ·
                     TypeScript · MongoDB · PostgreSQL</div
                   >
@@ -947,251 +894,234 @@
               </article>
 
               <article
-                class="experience-item mb-11 pl-7 border-l border-edge relative max-sm:pl-5 max-sm:mb-8"
+                class="experience-item"
               >
                 <div
-                  class="exp-header flex justify-between items-baseline flex-wrap gap-2 mb-1 max-sm:flex-col max-sm:gap-1"
+                  class="exp-header"
                 >
                   <h3
-                    class="exp-title font-serif text-[22px] font-medium text-fg tracking-[-0.01em] max-sm:text-lg"
+                    class="exp-title"
                     >Freelance Full-Stack Developer</h3
                   >
                   <span
-                    class="exp-meta font-mono text-xs text-accent tracking-[0.05em]"
+                    class="exp-meta"
                     >2022 — 2025</span
                   >
                 </div>
-                <div class="exp-org text-[13px] text-muted mb-1.5 font-mono"
+                <div class="exp-org"
                   >Self-Employed</div
                 >
                 <p
-                  class="exp-promo text-[13px] text-fg-dim italic mb-[18px] leading-relaxed pl-3.5 border-l-2 border-accent-soft"
+                  class="exp-promo"
                   >Designed and delivered custom web applications for multiple
                   clients across different industries.</p
                 >
 
                 <div
-                  class="exp-subhead font-mono text-[10px] tracking-[0.18em] text-accent uppercase mt-[22px] mb-2.5 font-medium max-xs:text-[11px]"
+                  class="exp-subhead"
                   >Projects Delivered</div
                 >
-                <ul class="exp-list list-none">
+                <ul class="exp-list">
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >E-commerce platforms</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Admin dashboards</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Business management systems</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Chat and messaging applications</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Custom web portals</li
                   >
                 </ul>
 
                 <div
-                  class="exp-subhead font-mono text-[10px] tracking-[0.18em] text-accent uppercase mt-[22px] mb-2.5 font-medium max-xs:text-[11px]"
+                  class="exp-subhead"
                   >Responsibilities</div
                 >
-                <ul class="exp-list list-none">
+                <ul class="exp-list">
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Gathered requirements directly from clients.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Designed frontend and backend architectures.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Developed REST APIs and database structures.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >Deployed and maintained production systems.</li
                   >
                 </ul>
 
                 <div
-                  class="tech-stack font-mono text-[11px] text-muted mt-3.5 pt-3 border-t border-dashed border-edge tracking-[0.02em] max-xs:text-[10px]"
-                  ><strong class="text-accent font-medium">Stack:</strong>
+                  class="tech-stack"
+                  ><strong>Stack:</strong>
                   Next.js · React · NestJS · Node.js · Express.js · MongoDB ·
                   PostgreSQL</div
                 >
               </article>
             </section>
 
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >04</span
                 >
                 Selected Project Experience</h2
               >
 
               <div
-                class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                class="project-card"
               >
                 <h5
-                  class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                  class="project-title"
                   >CRM System</h5
                 >
                 <p
-                  class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                  class="project-desc"
                   >Full-stack development using NestJS and MongoDB. Designed
                   business workflows and administrative tools.
-                  <strong class="text-fg font-medium"
+                  <strong
                     >Reduced manual data entry by 70%</strong
                   >
                   through automated workflows.</p
-                >
+                  >
               </div>
 
               <div
-                class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                class="project-card"
               >
                 <h5
-                  class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                  class="project-title"
                   >Accounting Management Platform</h5
                 >
                 <p
-                  class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                  class="project-desc"
                   >Developed enterprise-style accounting dashboard. Focused on
                   maintainability, performance, and user experience.</p
                 >
               </div>
 
               <div
-                class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                class="project-card"
               >
                 <h5
-                  class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                  class="project-title"
                   >Educational Platform</h5
                 >
                 <p
-                  class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                  class="project-desc"
                   >Video and course management system. Administrative tools for
                   content organization and delivery.</p
                 >
               </div>
 
               <div
-                class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                class="project-card"
               >
                 <h5
-                  class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                  class="project-title"
                   >Interactive Educational Game</h5
                 >
                 <p
-                  class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                  class="project-desc"
                   >Full-stack application built with Next.js and NestJS.
                   Integrated into learning platform to increase engagement.</p
                 >
               </div>
             </section>
 
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >05</span
                 >
                 Software Engineering Knowledge</h2
               >
               <div
-                class="knowledge-grid grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-2 max-sm:grid-cols-2 max-sm:gap-1.5 max-xs:gap-1"
+                class="knowledge-grid"
               >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >ASP.NET Core Web API</div
                 >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >Entity Framework Core</div
                 >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >CQRS Pattern</div
                 >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >Domain-Driven Design</div
                 >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >Clean Architecture</div
                 >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >SOLID Principles</div
                 >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >Dependency Injection</div
                 >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >RESTful API Design</div
                 >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >Authentication &amp; Authorization</div
                 >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >Database Design</div
                 >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >Frontend Architecture</div
                 >
                 <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
+                  class="knowledge-item"
                   >Team Leadership</div
                 >
               </div>
             </section>
 
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >06</span
                 >
                 Additional Information</h2
               >
-              <ul class="exp-list list-none">
+              <ul class="exp-list">
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >3.5 years of professional software development
                   experience.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >1 year of corporate software development experience.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >2.5 years of freelance full-stack development experience.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >Experience leading frontend development teams.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >Continuously expanding expertise in ASP.NET Core, Angular,
                   software architecture, and enterprise application
                   development.</li
@@ -1210,16 +1140,16 @@
         dir="rtl"
       >
         <header
-          class="header grid grid-cols-[1fr_auto] items-end gap-12 pb-11 mb-14 border-b border-edge relative max-lg:grid-cols-1 max-lg:gap-7 max-sm:pb-8 max-sm:mb-10"
+          class="header"
         >
           <div
-            class="header-content flex items-center gap-9 max-lg:flex-col max-lg:items-start"
+            class="header-content"
           >
-            <div class="avatar-wrapper shrink-0">
+            <div class="avatar-wrapper">
               <img
                 src="avatar.png"
                 alt="علیرضا عابدی"
-                class="avatar w-[120px] h-[120px] rounded-full object-cover border-2 border-accent shadow-[0_0_24px_rgba(212,162,76,0.2)] transition-shadow hover:shadow-[0_0_36px_rgba(212,162,76,0.35)] max-lg:w-[100px] max-lg:h-[100px] max-sm:w-20 max-sm:h-20 max-xs:w-[68px] max-xs:h-[68px]"
+                class="avatar"
                 width="120"
                 height="120"
                 loading="eager"
@@ -1228,16 +1158,16 @@
             </div>
             <div class="name-block">
               <div
-                class="eyebrow inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.2em] text-accent uppercase mb-[18px] max-sm:text-[10px] max-sm:mb-3.5"
+                class="eyebrow"
                 >آماده برای دورکاری · گیلان، ایران</div
               >
               <h1
-                class="name font-serif font-light text-[clamp(48px,7.5vw,104px)] leading-[0.95] tracking-[-0.035em] text-fg mb-[22px] max-sm:mb-4 max-xs:text-[clamp(32px,10vw,48px)]"
+                class="name"
                 >علیرضا
-                <em class="italic font-medium text-accent">عابدی</em></h1
+                <em>عابدی</em></h1
               >
               <div
-                class="title-row flex flex-wrap gap-[6px_14px] text-sm text-fg-dim font-normal max-sm:text-[13px] max-sm:gap-[4px_10px] max-xs:text-xs max-xs:gap-[3px_8px]"
+                class="title-row"
               >
                 <span>لید تیم فرانت‌اند</span>
                 <span>توسعه‌دهنده فول‌استک</span>
@@ -1246,322 +1176,238 @@
             </div>
           </div>
           <div
-            class="contact-block text-right text-[13px] min-w-[220px] max-lg:text-left max-lg:min-w-0 max-lg:w-full max-sm:text-xs"
+            class="contact-block"
           >
             <span
-              class="contact-label font-mono text-muted text-[10px] tracking-[0.2em] uppercase block mb-2"
+              class="contact-label"
               >اطلاعات تماس</span
             >
             <a
               href="mailto:alireza.abedi9310@gmail.com"
-              class="contact-link block text-fg-dim no-underline py-[3px] transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-accent font-mono text-[11.5px] tracking-[0.01em] hover:-translate-x-[3px] max-sm:text-[11px]"
+              class="contact-link"
               >alireza.abedi9310@gmail.com</a
             >
             <a
               href="tel:+989115584629"
-              class="contact-link block text-fg-dim no-underline py-[3px] transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-accent font-mono text-[11.5px] tracking-[0.01em] hover:-translate-x-[3px] max-sm:text-[11px]"
+              class="contact-link"
               >+98 911 558 4629</a
             >
             <a
               href="https://www.linkedin.com/in/alireza-abedi-714280235"
               target="_blank"
               rel="noopener"
-              class="contact-link block text-fg-dim no-underline py-[3px] transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-accent font-mono text-[11.5px] tracking-[0.01em] hover:-translate-x-[3px] max-sm:text-[11px]"
+              class="contact-link"
               >linkedin.com/in/alireza-abedi</a
             >
             <a
               href="https://github.com/AlirezaAbd-dev"
               target="_blank"
               rel="noopener"
-              class="contact-link block text-fg-dim no-underline py-[3px] transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-accent font-mono text-[11.5px] tracking-[0.01em] hover:-translate-x-[3px] max-sm:text-[11px]"
+              class="contact-link"
               >github.com/AlirezaAbd-dev</a
             >
           </div>
         </header>
 
         <div
-          class="layout grid grid-cols-[280px_1fr] gap-16 max-lg:grid-cols-1 max-lg:gap-12"
+          class="layout"
         >
           <!-- SIDEBAR -->
-          <aside class="max-lg:static sticky top-8 self-start">
-            <div class="sidebar-section mb-11">
+          <aside class="sidebar">
+            <div class="sidebar-section">
               <div
-                class="section-label flex items-baseline gap-3 font-mono text-[11px] tracking-[0.2em] text-muted uppercase mb-[22px] pb-3.5 border-b border-edge"
-                ><span class="num text-accent font-medium">۰۱</span> مهارت‌های
+                class="section-label"
+                ><span class="section-num">۰۱</span> مهارت‌های
                 فنی</div
               >
 
-              <div class="skill-group mb-[22px] last:mb-0">
+              <div class="skill-group">
                 <h4
-                  class="skill-group-title font-sans text-[11px] tracking-[0.12em] text-accent uppercase mb-3 font-semibold"
+                  class="skill-group-title"
                   >فرانت‌اند</h4
                 >
-                <div class="skill-tags flex flex-wrap gap-1.5">
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >Next.js</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >Angular</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >React</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >TypeScript</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >JavaScript (ES6+)</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >HTML5</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >CSS3</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >Tailwind CSS</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >طراحی واکنش‌گرا</span
-                  >
+                <div class="skill-tags">
+                  <span class="skill-tag">Next.js</span>
+                  <span class="skill-tag">Angular</span>
+                  <span class="skill-tag">React</span>
+                  <span class="skill-tag">TypeScript</span>
+                  <span class="skill-tag">JavaScript (ES6+)</span>
+                  <span class="skill-tag">HTML5</span>
+                  <span class="skill-tag">CSS3</span>
+                  <span class="skill-tag">Tailwind CSS</span>
+                  <span class="skill-tag">طراحی واکنش‌گرا</span>
                 </div>
               </div>
 
-              <div class="skill-group mb-[22px] last:mb-0">
+              <div class="skill-group">
                 <h4
-                  class="skill-group-title font-sans text-[11px] tracking-[0.12em] text-accent uppercase mb-3 font-semibold"
+                  class="skill-group-title"
                   >بک‌اند</h4
                 >
-                <div class="skill-tags flex flex-wrap gap-1.5">
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >ASP.NET Core</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >C#</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >NestJS</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >Node.js</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >Express.js</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >REST API</span
-                  >
+                <div class="skill-tags">
+                  <span class="skill-tag">ASP.NET Core</span>
+                  <span class="skill-tag">C#</span>
+                  <span class="skill-tag">NestJS</span>
+                  <span class="skill-tag">Node.js</span>
+                  <span class="skill-tag">Express.js</span>
+                  <span class="skill-tag">REST API</span>
                 </div>
               </div>
 
-              <div class="skill-group mb-[22px] last:mb-0">
+              <div class="skill-group">
                 <h4
-                  class="skill-group-title font-sans text-[11px] tracking-[0.12em] text-accent uppercase mb-3 font-semibold"
+                  class="skill-group-title"
                   >پایگاه داده</h4
                 >
-                <div class="skill-tags flex flex-wrap gap-1.5">
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >PostgreSQL</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >MongoDB</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >Entity Framework Core</span
-                  >
+                <div class="skill-tags">
+                  <span class="skill-tag">PostgreSQL</span>
+                  <span class="skill-tag">MongoDB</span>
+                  <span class="skill-tag">Entity Framework Core</span>
                 </div>
               </div>
 
-              <div class="skill-group mb-[22px] last:mb-0">
+              <div class="skill-group">
                 <h4
-                  class="skill-group-title font-sans text-[11px] tracking-[0.12em] text-accent uppercase mb-3 font-semibold"
+                  class="skill-group-title"
                   >معماری و طراحی</h4
                 >
-                <div class="skill-tags flex flex-wrap gap-1.5">
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >معماری تمیز</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >DDD</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >CQRS</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >تزریق وابستگی</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >الگوی Repository</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >اصول SOLID</span
-                  >
+                <div class="skill-tags">
+                  <span class="skill-tag">معماری تمیز</span>
+                  <span class="skill-tag">DDD</span>
+                  <span class="skill-tag">CQRS</span>
+                  <span class="skill-tag">تزریق وابستگی</span>
+                  <span class="skill-tag">الگوی Repository</span>
+                  <span class="skill-tag">اصول SOLID</span>
                 </div>
               </div>
 
-              <div class="skill-group mb-[22px] last:mb-0">
+              <div class="skill-group">
                 <h4
-                  class="skill-group-title font-sans text-[11px] tracking-[0.12em] text-accent uppercase mb-3 font-semibold"
+                  class="skill-group-title"
                   >پیام‌رسانی و زیرساخت</h4
                 >
-                <div class="skill-tags flex flex-wrap gap-1.5">
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >RabbitMQ</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >Git</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >GitHub</span
-                  >
-                  <span
-                    class="skill-tag font-mono text-[10.5px] py-[5px] px-2.5 bg-panel border border-edge rounded text-fg-dim transition-all duration-300 cursor-default max-xs:text-[9px] max-xs:py-1 max-xs:px-2"
-                    >CI/CD</span
-                  >
+                <div class="skill-tags">
+                  <span class="skill-tag">RabbitMQ</span>
+                  <span class="skill-tag">Git</span>
+                  <span class="skill-tag">GitHub</span>
+                  <span class="skill-tag">CI/CD</span>
                 </div>
               </div>
             </div>
 
-            <div class="sidebar-section mb-11">
+            <div class="sidebar-section">
               <div
-                class="section-label flex items-baseline gap-3 font-mono text-[11px] tracking-[0.2em] text-muted uppercase mb-[22px] pb-3.5 border-b border-edge"
-                ><span class="num text-accent font-medium">۰۲</span>
+                class="section-label"
+                ><span class="section-num">۰۲</span>
                 زبان‌ها</div
               >
               <div
-                class="info-card bg-panel border border-edge rounded-lg px-[18px] py-4 mb-3 transition-all duration-300"
+                class="info-card"
               >
                 <h4
-                  class="info-card-title font-mono text-[10px] tracking-[0.18em] text-accent uppercase mb-2.5 font-medium"
+                  class="info-card-title"
                   >فارسی</h4
                 >
                 <div
-                  class="big font-serif text-[15px] text-fg font-medium max-xs:text-[13px]"
+                  class="big"
                   >زبان مادری</div
                 >
               </div>
               <div
-                class="info-card bg-panel border border-edge rounded-lg px-[18px] py-4 mb-3 transition-all duration-300"
+                class="info-card"
               >
                 <h4
-                  class="info-card-title font-mono text-[10px] tracking-[0.18em] text-accent uppercase mb-2.5 font-medium"
+                  class="info-card-title"
                   >انگلیسی</h4
                 >
                 <div
-                  class="big font-serif text-[15px] text-fg font-medium max-xs:text-[13px]"
+                  class="big"
                   >تسلط حرفه‌ای کاری</div
                 >
               </div>
             </div>
 
-            <div class="sidebar-section mb-11">
+            <div class="sidebar-section">
               <div
-                class="section-label flex items-baseline gap-3 font-mono text-[11px] tracking-[0.2em] text-muted uppercase mb-[22px] pb-3.5 border-b border-edge"
-                ><span class="num text-accent font-medium">۰۳</span>
+                class="section-label"
+                ><span class="section-num">۰۳</span>
                 تحصیلات</div
               >
               <div
-                class="info-card bg-panel border border-edge rounded-lg px-[18px] py-4 mb-3 transition-all duration-300"
+                class="info-card"
               >
                 <h4
-                  class="info-card-title font-mono text-[10px] tracking-[0.18em] text-accent uppercase mb-2.5 font-medium"
+                  class="info-card-title"
                   >مدرک کارشناسی</h4
                 >
                 <div
-                  class="big font-serif text-[15px] text-fg font-medium max-xs:text-[13px]"
+                  class="big"
                   >دانشگاه شهید چمران رشت</div
                 >
                 <p
-                  class="text-[12.5px] text-fg-dim leading-[1.55] max-xs:text-[11.5px]"
+                  class="edu-detail"
                   >سال فارغ‌التحصیلی: ۱۴۰۴ (۲۰۲۵)</p
                 >
               </div>
               <div
-                class="info-card bg-panel border border-edge rounded-lg px-[18px] py-4 mb-3 transition-all duration-300"
+                class="info-card"
               >
                 <h4
-                  class="info-card-title font-mono text-[10px] tracking-[0.18em] text-accent uppercase mb-2.5 font-medium"
+                  class="info-card-title"
                   >کارشناسی ارشد</h4
                 >
                 <div
-                  class="big font-serif text-[15px] text-fg font-medium max-xs:text-[13px]"
+                  class="big"
                   >دانشگاه آزاد اسلامی رشت</div
                 >
                 <p
-                  class="text-[12.5px] text-fg-dim leading-[1.55] max-xs:text-[11.5px]"
+                  class="edu-detail"
                   >رشته مهندسی نرم‌افزار</p
                 >
-                <p class="muted font-mono text-[11.5px] text-muted mt-1"
+                <p class="muted"
                   >در حال تحصیل</p
                 >
               </div>
             </div>
 
-            <div class="sidebar-section mb-11">
+            <div class="sidebar-section">
               <div
-                class="section-label flex items-baseline gap-3 font-mono text-[11px] tracking-[0.2em] text-muted uppercase mb-[22px] pb-3.5 border-b border-edge"
-                ><span class="num text-accent font-medium">۰۴</span> تجربه</div
+                class="section-label"
+                ><span class="section-num">۰۴</span> تجربه</div
               >
               <div
-                class="info-card bg-panel border border-edge rounded-lg px-[18px] py-4 mb-3 transition-all duration-300"
+                class="info-card"
               >
                 <div
-                  class="stat-row flex justify-between items-baseline py-2.5 border-b border-dashed border-edge last:border-b-0"
+                  class="stat-row"
                 >
                   <span
-                    class="stat-num font-serif text-[22px] text-accent font-medium"
+                    class="stat-num"
                     >۳.۵</span
                   >
-                  <span class="stat-label text-[11.5px] text-fg-dim text-right"
+                  <span class="stat-label"
                     >سال تجربه حرفه‌ای<br />توسعه نرم‌افزار</span
                   >
                 </div>
                 <div
-                  class="stat-row flex justify-between items-baseline py-2.5 border-b border-dashed border-edge last:border-b-0"
+                  class="stat-row"
                 >
                   <span
-                    class="stat-num font-serif text-[22px] text-accent font-medium"
+                    class="stat-num"
                     >۱</span
                   >
-                  <span class="stat-label text-[11.5px] text-fg-dim text-right"
+                  <span class="stat-label"
                     >سال تجربه توسعه<br />در محیط شرکتی</span
                   >
                 </div>
                 <div
-                  class="stat-row flex justify-between items-baseline py-2.5 border-b border-dashed border-edge last:border-b-0"
+                  class="stat-row"
                 >
                   <span
-                    class="stat-num font-serif text-[22px] text-accent font-medium"
+                    class="stat-num"
                     >۲.۵</span
                   >
-                  <span class="stat-label text-[11.5px] text-fg-dim text-right"
+                  <span class="stat-label"
                     >سال تجربه فریلنس<br />توسعه فول‌استک</span
                   >
                 </div>
@@ -1571,20 +1417,19 @@
 
           <!-- MAIN -->
           <main>
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >۰۱</span
                 >
                 خلاصه حرفه‌ای</h2
               >
               <p
-                class="summary-text text-base leading-[1.75] text-fg-dim max-w-[68ch] max-sm:text-sm max-xs:text-[13px]"
+                class="summary-text"
               >
                 مهندس نرم‌افزار با
-                <strong class="text-fg font-medium"
+                <strong
                   >۳.۵ سال تجربه حرفه‌ای</strong
                 >
                 در طراحی و توسعه برنامه‌های کاربردی وب مدرن در حوزه فناوری‌های
@@ -1592,7 +1437,7 @@
                 <bdi>React</bdi>، <bdi>Angular</bdi>، <bdi>NestJS</bdi>،
                 <bdi>ASP.NET Core</bdi>، <bdi>MongoDB</bdi> و
                 <bdi>PostgreSQL</bdi>. در حال حاضر به عنوان
-                <strong class="text-fg font-medium">لید تیم فرانت‌اند</strong>،
+                <strong>لید تیم فرانت‌اند</strong>،
                 ابتکارات توسعه را رهبری کرده و همزمان در خدمات بک‌اند و معماری
                 سیستم مشارکت فعال دارم. درک قوی از معماری تمیز، طراحی مبتنی بر
                 دامنه (<bdi>DDD</bdi>)، <bdi>CQRS</bdi>، <bdi>API</bdi>های
@@ -1605,33 +1450,29 @@
               </p>
             </section>
 
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >۰۲</span
                 >
                 دستاوردهای کلیدی</h2
               >
-              <ul class="exp-list list-none">
+              <ul class="exp-list">
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >ارتقاء از توسعه‌دهنده فرانت‌اند به
-                  <strong class="text-fg font-medium"
+                  <strong
                     >لید تیم فرانت‌اند در عرض ۴ ماه</strong
                   >
                   بر اساس عملکرد و سرعت تحویل.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >تحویل
-                  <strong class="text-fg font-medium">۱۰+ پروژه به موقع</strong>
+                  <strong>۱۰+ پروژه به موقع</strong>
                   در محیط‌های شرکتی و فریلنس.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
-                  ><strong class="text-fg font-medium"
+                  ><strong
                     >ارشاد ۲ توسعه‌دهنده سطح متوسط</strong
                   >
                   و کمک به رشد مهارت‌های فنی و ظرفیت مشارکت آنها.</li
@@ -1639,87 +1480,82 @@
               </ul>
             </section>
 
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >۰۳</span
                 >
                 تجربه حرفه‌ای</h2
               >
 
               <article
-                class="experience-item mb-11 pl-7 border-l border-edge relative max-sm:pl-5 max-sm:mb-8"
+                class="experience-item"
               >
                 <div
-                  class="exp-header flex justify-between items-baseline flex-wrap gap-2 mb-1 max-sm:flex-col max-sm:gap-1"
+                  class="exp-header"
                 >
                   <h3
-                    class="exp-title font-serif text-[22px] font-medium text-fg tracking-[-0.01em] max-sm:text-lg"
+                    class="exp-title"
                     >لید تیم فرانت‌اند / توسعه‌دهنده فول‌استک</h3
                   >
                   <span
-                    class="exp-meta font-mono text-xs text-accent tracking-[0.05em]"
+                    class="exp-meta"
                     >۱۴۰۴ — اکنون</span
                   >
                 </div>
-                <div class="exp-org text-[13px] text-muted mb-1.5 font-mono"
+                <div class="exp-org"
                   >پل ستار · ایران</div
                 >
                 <p
-                  class="exp-promo text-[13px] text-fg-dim italic mb-[18px] leading-relaxed pl-3.5 border-l-2 border-accent-soft"
+                  class="exp-promo"
                   >بر اساس عملکرد قوی، سرعت تحویل و مشارکت‌های فنی از
                   توسعه‌دهنده فرانت‌اند به لید تیم فرانت‌اند ارتقا یافتم.</p
                 >
 
                 <div
-                  class="exp-subhead font-mono text-[10px] tracking-[0.18em] text-accent uppercase mt-[22px] mb-2.5 font-medium max-xs:text-[11px]"
+                  class="exp-subhead"
                   >دستاوردهای کلیدی</div
                 >
-                <ul class="exp-list list-none">
+                <ul class="exp-list">
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >رهبری ابتکارات توسعه فرانت‌اند و هماهنگی پیاده‌سازی در
                     چندین محصول.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >طراحی و توسعه برنامه‌های کسب‌وکاری بزرگ‌مقیاس مورد استفاده
                     داخلی توسط عملیات شرکت.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >همکاری نزدیک با تیم‌های بک‌اند برای تعریف API و بهبود
                     جریان‌های کاری توسعه.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >مشارکت در فرآیندهای تصمیم‌گیری معماری و فنی.</li
                   >
                 </ul>
 
                 <div
-                  class="exp-subhead font-mono text-[10px] tracking-[0.18em] text-accent uppercase mt-[22px] mb-2.5 font-medium max-xs:text-[11px]"
+                  class="exp-subhead"
                   >پروژه‌های اصلی</div
                 >
 
                 <div
-                  class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                  class="project-card"
                 >
                   <h5
-                    class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                    class="project-title"
                     >پلتفرم CRM
                     <span
-                      class="project-tag font-mono text-[9px] tracking-[0.15em] text-accent bg-accent-soft py-[3px] px-2 rounded-[3px] font-medium"
+                      class="project-tag"
                       >داخلی</span
                     ></h5
                   >
                   <p
-                    class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                    class="project-desc"
                     >توسعه ماژول‌های کلیدی فرانت‌اند و رابط‌های کاربری. ساخت
                     خدمات بک‌اند با NestJS و MongoDB.
-                    <strong class="text-fg font-medium"
+                    <strong
                       >کاهش ۷۰٪ ورود دستی داده</strong
                     >
                     از طریق جریان‌های کاری خودکار و مدیریت بهینه داده.</p
@@ -1727,18 +1563,18 @@
                 </div>
 
                 <div
-                  class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                  class="project-card"
                 >
                   <h5
-                    class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                    class="project-title"
                     >سیستم حسابداری
                     <span
-                      class="project-tag font-mono text-[9px] tracking-[0.15em] text-accent bg-accent-soft py-[3px] px-2 rounded-[3px] font-medium"
+                      class="project-tag"
                       >سازمانی</span
                     ></h5
                   >
                   <p
-                    class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                    class="project-desc"
                     >توسعه پنل کامل مدیریت حسابداری. ایجاد معماری فرانت‌اند قابل
                     استفاده مجدد و ساختار کامپوننت. بهبود قابلیت استفاده و
                     نگهداری جریان‌های کاری حیاتی کسب‌وکار.</p
@@ -1746,36 +1582,36 @@
                 </div>
 
                 <div
-                  class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                  class="project-card"
                 >
                   <h5
-                    class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                    class="project-title"
                     >پلتفرم محتوای آموزشی
                     <span
-                      class="project-tag font-mono text-[9px] tracking-[0.15em] text-accent bg-accent-soft py-[3px] px-2 rounded-[3px] font-medium"
+                      class="project-tag"
                       >محصول</span
                     ></h5
                   >
                   <p
-                    class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                    class="project-desc"
                     >ساخت سیستم مدیریت ویدیو و مدیریت دوره. توسعه رابط‌های
                     مدیریت محتوای آموزشی و دسترسی دانشجویان.</p
                   >
                 </div>
 
                 <div
-                  class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                  class="project-card"
                 >
                   <h5
-                    class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                    class="project-title"
                     >بازی آموزشی تعاملی
                     <span
-                      class="project-tag font-mono text-[9px] tracking-[0.15em] text-accent bg-accent-soft py-[3px] px-2 rounded-[3px] font-medium"
+                      class="project-tag"
                       >فول‌استک</span
                     ></h5
                   >
                   <p
-                    class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                    class="project-desc"
                     >طراحی و توسعه بازی آموزشی با Next.js. پیاده‌سازی خدمات
                     بک‌اند با NestJS و MongoDB. ادغام تجربیات بازی در جریان‌های
                     کاری یادگیری برای بهبود مشارکت دانشجویان.</p
@@ -1783,25 +1619,25 @@
                 </div>
 
                 <div
-                  class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                  class="project-card"
                 >
                   <h5
-                    class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                    class="project-title"
                     >وب‌سایت‌های بازاریابی و کمپین
                     <span
-                      class="project-tag font-mono text-[9px] tracking-[0.15em] text-accent bg-accent-soft py-[3px] px-2 rounded-[3px] font-medium"
+                      class="project-tag"
                       >وب</span
                     ></h5
                   >
                   <p
-                    class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                    class="project-desc"
                     >توسعه صفحات فرود و وب‌سایت‌های کمپین برای ابتکارات
                     بازاریابی شرکت. تحویل تجربیات کاربری واکنش‌گرا، بهینه و سئو
                     دوستانه.</p
                   >
                   <div
-                    class="tech-stack font-mono text-[11px] text-muted mt-3.5 pt-3 border-t border-dashed border-edge tracking-[0.02em] max-xs:text-[10px]"
-                    ><strong class="text-accent font-medium"
+                    class="tech-stack"
+                    ><strong
                       >تکنولوژی‌ها:</strong
                     >
                     Angular · React · Next.js · NestJS · ASP.NET Core ·
@@ -1811,250 +1647,197 @@
               </article>
 
               <article
-                class="experience-item mb-11 pl-7 border-l border-edge relative max-sm:pl-5 max-sm:mb-8"
+                class="experience-item"
               >
                 <div
-                  class="exp-header flex justify-between items-baseline flex-wrap gap-2 mb-1 max-sm:flex-col max-sm:gap-1"
+                  class="exp-header"
                 >
                   <h3
-                    class="exp-title font-serif text-[22px] font-medium text-fg tracking-[-0.01em] max-sm:text-lg"
+                    class="exp-title"
                     >توسعه‌دهنده فول‌استک فریلنس</h3
                   >
                   <span
-                    class="exp-meta font-mono text-xs text-accent tracking-[0.05em]"
+                    class="exp-meta"
                     >۱۴۰۱ — ۱۴۰۴</span
                   >
                 </div>
-                <div class="exp-org text-[13px] text-muted mb-1.5 font-mono"
+                <div class="exp-org"
                   >خوداشتغال</div
                 >
                 <p
-                  class="exp-promo text-[13px] text-fg-dim italic mb-[18px] leading-relaxed pl-3.5 border-l-2 border-accent-soft"
+                  class="exp-promo"
                   >طراحی و تحویل برنامه‌های وب سفارشی برای چندین مشتری در صنایع
                   مختلف.</p
                 >
 
                 <div
-                  class="exp-subhead font-mono text-[10px] tracking-[0.18em] text-accent uppercase mt-[22px] mb-2.5 font-medium max-xs:text-[11px]"
+                  class="exp-subhead"
                   >پروژه‌های تحویل‌شده</div
                 >
-                <ul class="exp-list list-none">
+                <ul class="exp-list">
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >پلتفرم‌های تجارت الکترونیک</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >داشبوردهای مدیریت</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >سیستم‌های مدیریت کسب‌وکار</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >برنامه‌های چت و پیام‌رسانی</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >پرتال‌های وب سفارشی</li
                   >
                 </ul>
 
                 <div
-                  class="exp-subhead font-mono text-[10px] tracking-[0.18em] text-accent uppercase mt-[22px] mb-2.5 font-medium max-xs:text-[11px]"
+                  class="exp-subhead"
                   >مسئولیت‌ها</div
                 >
-                <ul class="exp-list list-none">
+                <ul class="exp-list">
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >جمع‌آوری مستقیم نیازمندی‌ها از مشتریان.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >طراحی معماری فرانت‌اند و بک‌اند.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >توسعه APIهای REST و ساختارهای پایگاه داده.</li
                   >
                   <li
-                    class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                     >استقرار و نگهداری سیستم‌های تولید.</li
                   >
                 </ul>
 
                 <div
-                  class="tech-stack font-mono text-[11px] text-muted mt-3.5 pt-3 border-t border-dashed border-edge tracking-[0.02em] max-xs:text-[10px]"
-                  ><strong class="text-accent font-medium">تکنولوژی‌ها:</strong>
+                  class="tech-stack"
+                  ><strong>تکنولوژی‌ها:</strong>
                   Next.js · React · NestJS · Node.js · Express.js · MongoDB ·
                   PostgreSQL</div
                 >
               </article>
             </section>
 
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >۰۴</span
                 >
                 تجربه پروژه‌های منتخب</h2
               >
 
               <div
-                class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                class="project-card"
               >
                 <h5
-                  class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                  class="project-title"
                   >سیستم CRM</h5
                 >
                 <p
-                  class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                  class="project-desc"
                   >توسعه فول‌استک با NestJS و MongoDB. طراحی جریان‌های کاری
                   کسب‌واری و ابزارهای مدیریتی.
-                  <strong class="text-fg font-medium"
+                  <strong
                     >کاهش ۷۰٪ ورود دستی داده</strong
                   >
                   از طریق جریان‌های کاری خودکار.</p
-                >
+                  >
               </div>
 
               <div
-                class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                class="project-card"
               >
                 <h5
-                  class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                  class="project-title"
                   >پلتفرم مدیریت حسابداری</h5
                 >
                 <p
-                  class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                  class="project-desc"
                   >توسعه داشبورد حسابداری سبک سازمانی. تمرکز بر قابلیت نگهداری،
                   عملکرد و تجربه کاربری.</p
                 >
               </div>
 
               <div
-                class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                class="project-card"
               >
                 <h5
-                  class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                  class="project-title"
                   >پلتفرم آموزشی</h5
                 >
                 <p
-                  class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                  class="project-desc"
                   >سیستم مدیریت ویدیو و دوره. ابزارهای مدیریتی برای سازماندهی و
                   تحویل محتوا.</p
                 >
               </div>
 
               <div
-                class="project-card bg-panel border border-edge rounded-lg px-[22px] py-[18px] mb-2.5 transition-all duration-[300ms]"
+                class="project-card"
               >
                 <h5
-                  class="project-title font-serif text-[17px] font-medium text-fg mb-1.5 flex items-center gap-2.5 max-sm:text-[15px] max-sm:flex-wrap"
+                  class="project-title"
                   >بازی آموزشی تعاملی</h5
                 >
                 <p
-                  class="project-desc text-[13px] text-fg-dim leading-[1.65] mb-1 max-xs:text-[12.5px]"
+                  class="project-desc"
                   >برنامه فول‌استک ساخته‌شده با Next.js و NestJS. ادغام در
                   پلتفرم یادگیری برای افزایش مشارکت.</p
                 >
               </div>
             </section>
 
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >۰۵</span
                 >
                 دانش مهندسی نرم‌افزار</h2
               >
               <div
-                class="knowledge-grid grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-2 max-sm:grid-cols-2 max-sm:gap-1.5 max-xs:gap-1"
+                class="knowledge-grid"
               >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >ASP.NET Core Web API</div
-                >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >Entity Framework Core</div
-                >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >الگوی CQRS</div
-                >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >طراحی مبتنی بر دامنه</div
-                >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >معماری تمیز</div
-                >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >اصول SOLID</div
-                >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >تزریق وابستگی</div
-                >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >طراحی RESTful API</div
-                >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >احراز هویت و مجوز</div
-                >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >طراحی پایگاه داده</div
-                >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >معماری فرانت‌اند</div
-                >
-                <div
-                  class="knowledge-item font-mono text-[11.5px] py-[11px] px-3.5 bg-panel border border-edge rounded-md text-fg-dim transition-all duration-300 text-center max-xs:text-[10px] max-xs:py-[7px] max-xs:px-2.5"
-                  >رهبری تیم</div
-                >
+                <div class="knowledge-item">ASP.NET Core Web API</div>
+                <div class="knowledge-item">Entity Framework Core</div>
+                <div class="knowledge-item">الگوی CQRS</div>
+                <div class="knowledge-item">طراحی مبتنی بر دامنه</div>
+                <div class="knowledge-item">معماری تمیز</div>
+                <div class="knowledge-item">اصول SOLID</div>
+                <div class="knowledge-item">تزریق وابستگی</div>
+                <div class="knowledge-item">طراحی RESTful API</div>
+                <div class="knowledge-item">احراز هویت و مجوز</div>
+                <div class="knowledge-item">طراحی پایگاه داده</div>
+                <div class="knowledge-item">معماری فرانت‌اند</div>
+                <div class="knowledge-item">رهبری تیم</div>
               </div>
             </section>
 
-            <section class="main-section mb-16 last:mb-0">
+            <section class="main-section">
               <h2
-                class="font-serif font-normal text-[38px] leading-[1.1] tracking-[-0.02em] mb-7 flex items-baseline gap-[18px] text-fg max-sm:text-[24px] max-sm:mb-5 max-sm:gap-3"
                 ><span
-                  class="section-num font-mono text-[13px] text-accent font-medium tracking-[0.1em] max-sm:text-[11px]"
+                  class="section-num"
                   >۰۶</span
                 >
                 اطلاعات تکمیلی</h2
               >
-              <ul class="exp-list list-none">
+              <ul class="exp-list">
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >۳.۵ سال تجربه حرفه‌ای توسعه نرم‌افزار.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >۱ سال تجربه توسعه نرم‌افزار در محیط شرکتی.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >۲.۵ سال تجربه توسعه فول‌استک فریلنس.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >تجربه رهبری تیم‌های توسعه فرانت‌اند.</li
                 >
                 <li
-                  class="text-[14px] leading-[1.7] text-fg-dim pl-5 relative mb-1.5 max-sm:text-[13px] max-sm:pl-4"
                   >گسترش مداوم تخصص در ASP.NET Core، Angular، معماری نرم‌افزار و
                   توسعه برنامه‌های سازمانی.</li
                 >

@@ -1,4 +1,598 @@
 /* ========================================
+   Base Styles
+   ======================================== */
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.625;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   Controls Bar (Language + Theme toggle)
+   ======================================== */
+.controls-bar {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.lang-toggle {
+  display: flex;
+  background: var(--controls-bg);
+  border: 1px solid var(--border-bright);
+  border-radius: 9999px;
+  padding: 0.25rem;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.lang-toggle button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lang-toggle button:hover {
+  color: var(--fg);
+}
+
+.theme-toggle {
+  background: var(--controls-bg);
+  border: 1px solid var(--border-bright);
+  border-radius: 9999px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+  color: var(--muted);
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.icon-sun,
+.icon-moon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ========================================
+   Print Button
+   ======================================== */
+.print-btn {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  z-index: 50;
+  background: var(--accent);
+  color: #0d0f12;
+  border: none;
+  padding: 0.75rem 22px;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 24px rgba(212, 162, 76, 0.35);
+  transition: all 250ms ease;
+}
+
+.print-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(212, 162, 76, 0.45);
+}
+
+/* ========================================
+   Page Container
+   ======================================== */
+.page {
+  position: relative;
+  z-index: 10;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 3.5rem 2.5rem 100px;
+}
+
+/* ========================================
+   Header
+   ======================================== */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 3rem;
+  padding-bottom: 2.75rem;
+  margin-bottom: 3.5rem;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 24px rgba(212, 162, 76, 0.2);
+  transition: box-shadow 0.3s ease;
+  flex-shrink: 0;
+}
+
+.avatar:hover {
+  box-shadow: 0 0 36px rgba(212, 162, 76, 0.35);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(48px, 7.5vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+  margin-bottom: 22px;
+}
+
+.name em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.875rem;
+  color: var(--fg-dim);
+  font-weight: 400;
+}
+
+/* ========================================
+   Contact Block
+   ======================================== */
+.contact-block {
+  text-align: right;
+  font-size: 13px;
+  min-width: 220px;
+}
+
+.contact-label {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.contact-link {
+  display: block;
+  color: var(--fg-dim);
+  text-decoration: none;
+  padding: 3px 0;
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+}
+
+.contact-link:hover {
+  color: var(--accent);
+  transform: translateX(-3px);
+}
+
+/* ========================================
+   Layout
+   ======================================== */
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 4rem;
+}
+
+.sidebar {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+}
+
+/* ========================================
+   Sidebar Sections
+   ======================================== */
+.sidebar-section {
+  margin-bottom: 2.75rem;
+}
+
+.section-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-num {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ========================================
+   Skill Tags
+   ======================================== */
+.skill-group {
+  margin-bottom: 22px;
+}
+
+.skill-group-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.skill-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  padding: 5px 0.625rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  color: var(--fg-dim);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+/* ========================================
+   Info Cards
+   ======================================== */
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 18px 1rem 1rem;
+  margin-bottom: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.info-card-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.625rem;
+  font-weight: 500;
+}
+
+.big {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 15px;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.edu-detail {
+  font-size: 12.5px;
+  color: var(--fg-dim);
+  line-height: 1.55;
+}
+
+/* ========================================
+   Stat Rows
+   ======================================== */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.625rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.stat-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.stat-label {
+  font-size: 11.5px;
+  color: var(--fg-dim);
+  text-align: right;
+}
+
+/* ========================================
+   Main Sections
+   ======================================== */
+.main-section {
+  margin-bottom: 4rem;
+}
+
+.main-section:last-child {
+  margin-bottom: 0;
+}
+
+.main-section h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  color: var(--fg);
+}
+
+/* ========================================
+   Summary Text
+   ======================================== */
+.summary-text {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--fg-dim);
+  max-width: 68ch;
+}
+
+.summary-text strong {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* ========================================
+   Experience Items
+   ======================================== */
+.experience-item {
+  margin-bottom: 2.75rem;
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--border);
+  position: relative;
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.exp-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}
+
+.exp-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.exp-org {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 0.375rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.exp-promo {
+  font-size: 13px;
+  color: var(--fg-dim);
+  font-style: italic;
+  margin-bottom: 18px;
+  line-height: 1.625;
+  padding-left: 0.875rem;
+  border-left: 2px solid var(--accent-soft);
+}
+
+.exp-subhead {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-top: 22px;
+  margin-bottom: 0.625rem;
+  font-weight: 500;
+}
+
+.exp-list {
+  list-style: none;
+}
+
+.exp-list li {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--fg-dim);
+  padding-left: 1.25rem;
+  position: relative;
+  margin-bottom: 0.375rem;
+}
+
+.exp-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* ========================================
+   Project Cards
+   ======================================== */
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 18px 22px;
+  margin-bottom: 0.625rem;
+  transition: all 300ms ease;
+}
+
+.project-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--fg);
+  margin-bottom: 0.375rem;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.project-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 0.5rem;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+.project-desc {
+  font-size: 13px;
+  color: var(--fg-dim);
+  line-height: 1.65;
+  margin-bottom: 0.25rem;
+}
+
+.project-desc strong {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* ========================================
+   Tech Stack
+   ======================================== */
+.tech-stack {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+  letter-spacing: 0.02em;
+}
+
+.tech-stack strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ========================================
+   Knowledge Grid
+   ======================================== */
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.5rem;
+}
+
+.knowledge-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  padding: 11px 0.875rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  color: var(--fg-dim);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+/* ========================================
+   Muted text helper
+   ======================================== */
+.muted {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+/* ========================================
    Theme Variables
    ======================================== */
 :root {
@@ -203,7 +797,7 @@ html[dir='rtl'] .info-card .big {
   font-weight: 700;
 }
 
-html[dir='rtl'] .stat-row .num {
+html[dir='rtl'] .stat-num {
   font-family: var(--fa-sans);
   font-weight: 700;
 }
@@ -280,7 +874,7 @@ html[dir='rtl'] .knowledge-item {
   font-size: 12.5px;
 }
 
-html[dir='rtl'] .stat-row .label {
+html[dir='rtl'] .stat-label {
   text-align: left;
 }
 
@@ -288,7 +882,7 @@ html[dir='rtl'] .contact-block {
   text-align: left;
 }
 
-html[dir='rtl'] .contact-block .label {
+html[dir='rtl'] .contact-label {
   font-family: var(--fa-sans);
   letter-spacing: 0;
 }
@@ -759,7 +1353,7 @@ html[dir='rtl'] @keyframes slideInLeft {
 
   .eyebrow,
   .exp-meta,
-  .section-label .num,
+  .section-num,
   .skill-group h4,
   .exp-subhead {
     color: #8a6d2a;
@@ -779,6 +1373,235 @@ html[dir='rtl'] @keyframes slideInLeft {
 /* ========================================
    Reduced Motion
    ======================================== */
+/* ========================================
+   Responsive: max-xs (up to 379px)
+   ======================================== */
+@media (max-width: 379px) {
+  .page {
+    padding: 68px 0.75rem 70px;
+  }
+
+  .avatar {
+    width: 68px;
+    height: 68px;
+  }
+
+  .name {
+    font-size: clamp(32px, 10vw, 48px);
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    margin-bottom: 0.875rem;
+  }
+
+  .title-row {
+    font-size: 0.75rem;
+    gap: 3px 8px;
+  }
+
+  .skill-tag {
+    font-size: 9px;
+    padding: 4px 0.5rem;
+  }
+
+  .big {
+    font-size: 13px;
+  }
+
+  .exp-subhead {
+    font-size: 11px;
+  }
+
+  .project-title {
+    flex-wrap: wrap;
+  }
+
+  .knowledge-grid {
+    gap: 0.25rem;
+  }
+
+  .knowledge-item {
+    font-size: 10px;
+    padding: 7px 0.625rem;
+  }
+
+  .tech-stack {
+    font-size: 10px;
+  }
+}
+
+/* ========================================
+   Responsive: max-sm (up to 639px)
+   ======================================== */
+@media (max-width: 639px) {
+  .page {
+    padding: 72px 1rem 80px;
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-bottom: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .avatar {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .name {
+    margin-bottom: 1rem;
+  }
+
+  .title-row {
+    font-size: 13px;
+    gap: 4px 10px;
+  }
+
+  .contact-block {
+    text-align: left;
+    font-size: 0.75rem;
+  }
+
+  .contact-link {
+    font-size: 11px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+  }
+
+  .main-section h2 {
+    font-size: 24px;
+    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .main-section {
+    margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-size: 11px;
+  }
+
+  .summary-text {
+    font-size: 0.875rem;
+  }
+
+  .exp-list li {
+    font-size: 13px;
+    padding-left: 1rem;
+  }
+
+  .exp-title {
+    font-size: 1.125rem;
+  }
+
+  .experience-item {
+    padding-left: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .exp-header {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .project-title {
+    font-size: 15px;
+  }
+
+  .knowledge-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.375rem;
+  }
+
+  .print-btn {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    padding: 0.625rem 18px;
+    font-size: 10px;
+    gap: 0.375rem;
+  }
+
+  .print-btn svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .stat-row {
+    padding: 0.5rem 0;
+  }
+}
+
+/* ========================================
+   Responsive: max-lg (up to 959px)
+   ======================================== */
+@media (max-width: 959px) {
+  .header {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .contact-block {
+    text-align: left;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* ========================================
+   LTR Overrides
+   ======================================== */
+html[dir='ltr'] .controls-bar {
+  right: auto;
+  left: 1.5rem;
+}
+
+html[dir='ltr'] .contact-block {
+  text-align: left;
+}
+
+html[dir='ltr'] .stat-label {
+  text-align: left;
+}
+
+html[dir='ltr'] .contact-link:hover {
+  transform: translateX(3px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
