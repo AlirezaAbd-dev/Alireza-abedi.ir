@@ -215,6 +215,9 @@
       href="styles.css"
     />
   <body>
+    <!-- Interactive Ambient Constellation Canvas -->
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
     <!-- Top Scroll Progress Bar -->
     <div class="scroll-progress-container" aria-hidden="true">
       <div id="scroll-progress" class="scroll-progress-bar"></div>
@@ -226,7 +229,57 @@
     <!-- Floating Copy Feedback Toast -->
     <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
 
-    <!-- Language toggle -->
+    <!-- Floating Quick Navigation Dock -->
+    <nav id="floating-nav" class="floating-nav" aria-label="Quick Section Navigation">
+      <div class="floating-nav-container">
+        <div class="nav-links lang-en-nav">
+          <a href="#en-summary" class="nav-pill active" data-nav="en-summary">
+            <span class="nav-dot"></span>
+            <span class="nav-text">Overview</span>
+          </a>
+          <a href="#en-skills" class="nav-pill" data-nav="en-skills">
+            <span class="nav-dot"></span>
+            <span class="nav-text">Skills</span>
+          </a>
+          <a href="#en-experience" class="nav-pill" data-nav="en-experience">
+            <span class="nav-dot"></span>
+            <span class="nav-text">Experience</span>
+          </a>
+          <a href="#en-projects" class="nav-pill" data-nav="en-projects">
+            <span class="nav-dot"></span>
+            <span class="nav-text">Projects</span>
+          </a>
+          <a href="#en-knowledge" class="nav-pill" data-nav="en-knowledge">
+            <span class="nav-dot"></span>
+            <span class="nav-text">Knowledge</span>
+          </a>
+        </div>
+        <div class="nav-links lang-fa-nav">
+          <a href="#fa-summary" class="nav-pill active" data-nav="fa-summary">
+            <span class="nav-dot"></span>
+            <span class="nav-text">خلاصه</span>
+          </a>
+          <a href="#fa-skills" class="nav-pill" data-nav="fa-skills">
+            <span class="nav-dot"></span>
+            <span class="nav-text">مهارت‌ها</span>
+          </a>
+          <a href="#fa-experience" class="nav-pill" data-nav="fa-experience">
+            <span class="nav-dot"></span>
+            <span class="nav-text">سوابق</span>
+          </a>
+          <a href="#fa-projects" class="nav-pill" data-nav="fa-projects">
+            <span class="nav-dot"></span>
+            <span class="nav-text">پروژه‌ها</span>
+          </a>
+          <a href="#fa-knowledge" class="nav-pill" data-nav="fa-knowledge">
+            <span class="nav-dot"></span>
+            <span class="nav-text">دانش فنی</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Language & Theme Controls Bar -->
     <div class="controls-bar">
       <div
         class="lang-toggle"
@@ -276,26 +329,26 @@
           <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
         </svg>
       </button>
-    </div>
-
-    <!-- Print button -->
-    <button
-      class="print-btn"
-      onclick="window.print()"
-      aria-label="Print resume"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
+      <button
+        class="print-btn"
+        onclick="window.print()"
+        aria-label="Print resume"
+        title="Print / Export PDF"
       >
-        <path
-          d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"
-        />
-      </svg>
-      <span>Print</span>
-    </button>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+        >
+          <path
+            d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"
+          />
+        </svg>
+        <span class="print-text-en">Print</span>
+        <span class="print-text-fa">چاپ</span>
+      </button>
+    </div>
 
     <div
       class="page"
@@ -340,6 +393,11 @@
                 <span>Frontend Team Lead</span>
                 <span>Full-Stack Developer</span>
                 <span>Next.js &amp; Angular</span>
+              </div>
+              <div class="role-badge" aria-label="Current Specialization">
+                <span class="role-badge-pulse"></span>
+                <span class="role-badge-label">Active Focus:</span>
+                <span class="role-typed-container"><span class="role-text" id="role-text-en">Frontend Team Lead</span><span class="role-cursor" aria-hidden="true">|</span></span>
               </div>
             </div>
           </div>
@@ -396,7 +454,7 @@
         >
           <!-- SIDEBAR -->
           <aside class="sidebar">
-            <div class="sidebar-section">
+            <div class="sidebar-section" id="en-skills">
               <div
                 class="section-label"
                 ><span class="section-num">01</span> Technical
@@ -561,7 +619,7 @@
               </div>
             </div>
 
-            <div class="sidebar-section">
+            <div class="sidebar-section" id="en-languages">
               <div
                 class="section-label"
                 ><span class="section-num">02</span>
@@ -596,7 +654,7 @@
               </div>
             </div>
 
-            <div class="sidebar-section">
+            <div class="sidebar-section" id="en-education">
               <div
                 class="section-label"
                 ><span class="section-num">03</span>
@@ -642,7 +700,7 @@
               </div>
             </div>
 
-            <div class="sidebar-section">
+            <div class="sidebar-section" id="en-stats">
               <div
                 class="section-label"
                 ><span class="section-num">04</span>
@@ -696,7 +754,7 @@
 
           <!-- MAIN -->
           <main>
-            <section class="main-section">
+            <section class="main-section" id="en-summary">
               <h2
                 ><span
                   class="section-num"
@@ -728,7 +786,7 @@
               </p>
             </section>
 
-            <section class="main-section">
+            <section class="main-section" id="en-achievements">
               <h2
                 ><span
                   class="section-num"
@@ -760,7 +818,7 @@
               </ul>
             </section>
 
-            <section class="main-section">
+            <section class="main-section" id="en-experience">
               <h2
                 ><span
                   class="section-num"
@@ -823,7 +881,7 @@
                 >
 
                 <div
-                  class="project-card"
+                  class="project-card project-featured"
                 >
                   <h5
                     class="project-title"
@@ -846,7 +904,7 @@
                 </div>
 
                 <div
-                  class="project-card"
+                  class="project-card project-featured"
                 >
                   <h5
                     class="project-title"
@@ -1004,7 +1062,7 @@
               </article>
             </section>
 
-            <section class="main-section">
+            <section class="main-section" id="en-projects">
               <h2
                 ><span
                   class="section-num"
@@ -1014,7 +1072,7 @@
               >
 
               <div
-                class="project-card"
+                class="project-card project-featured"
               >
                 <h5
                   class="project-title"
@@ -1028,11 +1086,11 @@
                     >Reduced manual data entry by 70%</strong
                   >
                   through automated workflows.</p
-                  >
+                >
               </div>
 
               <div
-                class="project-card"
+                class="project-card project-featured"
               >
                 <h5
                   class="project-title"
@@ -1074,7 +1132,7 @@
               </div>
             </section>
 
-            <section class="main-section">
+            <section class="main-section" id="en-knowledge">
               <h2
                 ><span
                   class="section-num"
@@ -1136,7 +1194,7 @@
               </div>
             </section>
 
-            <section class="main-section">
+            <section class="main-section" id="en-additional">
               <h2
                 ><span
                   class="section-num"
@@ -1210,6 +1268,11 @@
                 <span>توسعه‌دهنده فول‌استک</span>
                 <span>توسعه‌دهنده Next.js و Angular</span>
               </div>
+              <div class="role-badge" aria-label="تخصص و موقعیت فعلی">
+                <span class="role-badge-pulse"></span>
+                <span class="role-badge-label">تمرکز اصلی:</span>
+                <span class="role-typed-container"><span class="role-text" id="role-text-fa">لید تیم فرانت‌اند</span><span class="role-cursor" aria-hidden="true">|</span></span>
+              </div>
             </div>
           </div>
           <div
@@ -1265,7 +1328,7 @@
         >
           <!-- SIDEBAR -->
           <aside class="sidebar">
-            <div class="sidebar-section">
+            <div class="sidebar-section" id="fa-skills">
               <div
                 class="section-label"
                 ><span class="section-num">۰۱</span> مهارت‌های
@@ -1346,7 +1409,7 @@
               </div>
             </div>
 
-            <div class="sidebar-section">
+            <div class="sidebar-section" id="fa-languages">
               <div
                 class="section-label"
                 ><span class="section-num">۰۲</span>
@@ -1378,7 +1441,7 @@
               </div>
             </div>
 
-            <div class="sidebar-section">
+            <div class="sidebar-section" id="fa-education">
               <div
                 class="section-label"
                 ><span class="section-num">۰۳</span>
@@ -1421,7 +1484,7 @@
               </div>
             </div>
 
-            <div class="sidebar-section">
+            <div class="sidebar-section" id="fa-stats">
               <div
                 class="section-label"
                 ><span class="section-num">۰۴</span> تجربه</div
@@ -1477,7 +1540,7 @@
 
           <!-- MAIN -->
           <main>
-            <section class="main-section">
+            <section class="main-section" id="fa-summary">
               <h2
                 ><span
                   class="section-num"
@@ -1510,7 +1573,7 @@
               </p>
             </section>
 
-            <section class="main-section">
+            <section class="main-section" id="fa-achievements">
               <h2
                 ><span
                   class="section-num"
@@ -1540,7 +1603,7 @@
               </ul>
             </section>
 
-            <section class="main-section">
+            <section class="main-section" id="fa-experience">
               <h2
                 ><span
                   class="section-num"
@@ -1601,7 +1664,7 @@
                 >
 
                 <div
-                  class="project-card"
+                  class="project-card project-featured"
                 >
                   <h5
                     class="project-title"
@@ -1623,7 +1686,7 @@
                 </div>
 
                 <div
-                  class="project-card"
+                  class="project-card project-featured"
                 >
                   <h5
                     class="project-title"
@@ -1780,7 +1843,7 @@
               </article>
             </section>
 
-            <section class="main-section">
+            <section class="main-section" id="fa-projects">
               <h2
                 ><span
                   class="section-num"
@@ -1790,7 +1853,7 @@
               >
 
               <div
-                class="project-card"
+                class="project-card project-featured"
               >
                 <h5
                   class="project-title"
@@ -1804,11 +1867,11 @@
                     >کاهش ۷۰٪ ورود دستی داده</strong
                   >
                   از طریق جریان‌های کاری خودکار.</p
-                  >
+                >
               </div>
 
               <div
-                class="project-card"
+                class="project-card project-featured"
               >
                 <h5
                   class="project-title"
@@ -1850,7 +1913,7 @@
               </div>
             </section>
 
-            <section class="main-section">
+            <section class="main-section" id="fa-knowledge">
               <h2
                 ><span
                   class="section-num"
@@ -1876,7 +1939,7 @@
               </div>
             </section>
 
-            <section class="main-section">
+            <section class="main-section" id="fa-additional">
               <h2
                 ><span
                   class="section-num"
