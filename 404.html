@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 — Page Not Found | Alireza Abedi</title>
+    <meta name="description" content="The requested page could not be found on alireza-abedi.ir." />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/png" href="/avatar.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .error-page-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.5rem;
+      }
+      .error-card {
+        background: var(--card);
+        border: 1px solid var(--border-bright);
+        border-radius: 1.25rem;
+        padding: 3rem 2.5rem;
+        max-width: 680px;
+        width: 100%;
+        box-shadow: var(--controls-shadow);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .error-code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: var(--accent);
+        line-height: 1;
+        margin-bottom: 1rem;
+      }
+      .error-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--fg);
+      }
+      .error-desc {
+        color: var(--fg-dim);
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+      }
+      .recovery-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0.85rem;
+        margin-top: 1.5rem;
+      }
+      .recovery-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        color: var(--fg);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+      }
+      .recovery-link:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .recovery-link .arrow {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .agent-hint {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="error-page-wrapper">
+      <main class="error-card">
+        <div class="error-code">404</div>
+        <h1 class="error-title">Page Not Found</h1>
+        <p class="error-desc">
+          The page or resource you are looking for does not exist on <strong>alireza-abedi.ir</strong>. Please use the navigation links below to find what you are looking for.
+        </p>
+
+        <h2 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.75rem;">
+          Verified Site Locations
+        </h2>
+
+        <div class="recovery-links">
+          <a href="/" class="recovery-link">
+            <span class="arrow">→</span> Resume &amp; Home
+          </a>
+          <a href="/about" class="recovery-link">
+            <span class="arrow">→</span> About Alireza
+          </a>
+          <a href="/contact" class="recovery-link">
+            <span class="arrow">→</span> Contact Details
+          </a>
+          <a href="/privacy" class="recovery-link">
+            <span class="arrow">→</span> Privacy Policy
+          </a>
+          <a href="/llms.txt" class="recovery-link">
+            <span class="arrow">→</span> llms.txt (Agent Guide)
+          </a>
+          <a href="/sitemap.xml" class="recovery-link">
+            <span class="arrow">→</span> XML Sitemap
+          </a>
+        </div>
+
+        <div class="agent-hint">
+          <strong>Agent Notice:</strong> Nonexistent endpoint. For machine-readable guidance, fetch <code>/llms.txt</code> or send <code>Accept: text/markdown</code> to <code>/</code>.
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -9,13 +9,18 @@ This file provides architectural context, project structure, tech stack guidelin
 - **Repository**: Personal Interactive & Printable Bilingual Resume Website.
 - **Owner**: Alireza Abedi (Frontend Team Lead & Full-Stack Developer).
 - **Target URL**: `https://alireza-abedi.ir/`
-- **Hosting / Deployment**: Dockerized Nginx (`Dockerfile`), static asset serving.
+- **Hosting / Deployment**: Dockerized Nginx (`Dockerfile`), static asset serving with Content Negotiation (`Accept: text/markdown`).
 - **Key Features**:
   - Dual-language support: English (`ltr`, `lang="en"`) & Persian (`rtl`, `lang="fa"`).
   - Theme switching: Dark mode (default) & Light mode with localStorage persistence.
   - Interactive animations: Intersection Observer-based scroll reveals, staggered child transitions, and reduced motion accessibility.
   - Printable / PDF-ready resume styling via dedicated print styles and print trigger.
   - Rich SEO & Structured Data: Microdata / JSON-LD schema (`Person`), OpenGraph, Twitter Cards, `sitemap.xml`, and `robots.txt`.
+  - **Agent Readiness & Accept-Markdown Compliance**:
+    - Machine-readable instructions at `/llms.txt` and `/llms-full.txt`.
+    - HTTP content negotiation serving Markdown on `Accept: text/markdown` with `Vary: Accept, Accept-Encoding`.
+    - Agent-friendly 404 responses with markdown recovery pathways.
+    - Verified Trust Anchor pages (`/about`, `/contact`, `/privacy`) with both HTML and Markdown variants.
 
 ---
 
@@ -25,8 +30,20 @@ This file provides architectural context, project structure, tech stack guidelin
 .
 ├── AGENTS.md          # Agent instructions, architecture guide & conventions (this file)
 ├── Dockerfile         # Lightweight Nginx Alpine container serving static files on port 80
+├── nginx.conf         # Nginx server configuration with content negotiation & agent 404s
 ├── avatar.png         # Profile / avatar photo (high priority preloaded asset)
 ├── index.html         # Main bilingual HTML structure with schema markup and semantic sections
+├── resume.md          # Markdown version of the resume served on Accept: text/markdown
+├── 404.html           # Agent & human-friendly 404 recovery page
+├── 404.md             # Markdown 404 recovery page for agents
+├── about.html         # Trust anchor: About Alireza Abedi (HTML)
+├── about.md           # Trust anchor: About Alireza Abedi (Markdown)
+├── contact.html       # Trust anchor: Contact Channels (HTML)
+├── contact.md         # Trust anchor: Contact Channels (Markdown)
+├── privacy.html       # Trust anchor: Privacy Policy (HTML)
+├── privacy.md         # Trust anchor: Privacy Policy (Markdown)
+├── llms.txt           # Machine-readable overview & when-to-use guidelines
+├── llms-full.txt      # Exhaustive machine-readable resume context
 ├── robots.txt         # Search engine crawler instructions and sitemap link
 ├── script.js          # Client-side logic for language switching, theme toggle, and scroll animations
 ├── sitemap.xml        # XML sitemap for SEO indexing
@@ -47,8 +64,8 @@ This file provides architectural context, project structure, tech stack guidelin
    - Modern typography via Google Fonts (`Inter`, `Vazirmatn`, `Fraunces`, `JetBrains Mono`).
    - Responsive design with CSS Grid and Flexbox.
    - Dedicated print media queries (`@media print`) ensuring clean resume layout on paper/PDF export.
-4. **Containerization**:
-   - `Dockerfile` using `nginx:alpine` copying static files directly to `/usr/share/nginx/html/`.
+4. **Nginx Containerization**:
+   - `Dockerfile` and `nginx.conf` supporting clean URLs, gzip, `Accept: text/markdown` negotiation, `Vary: Accept, Accept-Encoding`, and agent-friendly 404s.
 
 ---
 
@@ -58,6 +75,7 @@ When modifying this repository, adhere to the following rules:
 
 ### Content & Bilingual Integrity
 - **Synchronized Changes**: Any change made to the English resume section (`.lang-en`) MUST be reflected symmetrically in the Persian resume section (`.lang-fa`), and vice-versa.
+- **Synchronize Markdown Endpoints**: Any updates to experience, projects, skills, or contact info in `index.html` MUST be kept in sync across `resume.md`, `llms.txt`, `llms-full.txt`, and trust anchor files (`about.*`, `contact.*`, `privacy.*`).
 - **RTL & LTR Handling**: Always verify bidirectional compatibility. Never hardcode absolute directional offsets without checking RTL layout rules (`dir="rtl"` vs `dir="ltr"`).
 - **SEO & Schema**: When updating career experience, personal info, education, or URLs, keep `index.html` metadata, JSON-LD Schema (`<script type="application/ld+json">`), `sitemap.xml`, and `robots.txt` in sync.
 

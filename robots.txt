@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://alireza-abedi.ir/sitemap.xml
+# Agent & LLM Guidance
+# See https://alireza-abedi.ir/llms.txt for machine instructions and best-fit roles
