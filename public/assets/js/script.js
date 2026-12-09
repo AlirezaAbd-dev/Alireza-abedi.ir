@@ -73,6 +73,10 @@ function updateScrollProgress() {
   scrollTicking = false;
   if (!progressBar) return;
   const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  if (scrollTop <= 0) {
+    progressBar.style.width = '0%';
+    return;
+  }
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
   progressBar.style.width = `${Math.min(Math.max(scrollPercent, 0), 100)}%`;

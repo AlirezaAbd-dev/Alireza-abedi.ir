@@ -1553,36 +1553,12 @@ html[dir='rtl'] .knowledge-item {
 /* ========================================
    Entrance Animations
    ======================================== */
-.header {
-  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 .avatar-wrapper {
   animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
 }
 
 .avatar {
   animation: float 4s ease-in-out 1.5s infinite;
-}
-
-.contact-block {
-  animation: fadeIn 0.6s ease-out 0.5s backwards;
-}
-
-aside {
-  animation: slideInRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
-}
-
-html[dir='rtl'] aside {
-  animation-name: slideInLeft;
-}
-
-main {
-  animation: fadeIn 0.6s ease-out 0.3s backwards;
-}
-
-.page {
-  animation: fadeIn 0.5s ease-out;
 }
 
 /* ========================================
