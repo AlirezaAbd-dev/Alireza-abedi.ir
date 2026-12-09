@@ -8,7 +8,7 @@
   --card-hover: rgba(30, 35, 43, 0.95);
   --fg: #eae6de;
   --fg-dim: #b8b4ac;
-  --muted: #7a7770;
+  --muted: #8f8b82;
   --muted-dim: #4a4844;
   --accent: #d4a24c;
   --accent-bright: #f3c978;
@@ -33,7 +33,7 @@
   --card-hover: rgba(255, 255, 255, 0.98);
   --fg: #1a1a1a;
   --fg-dim: #4a4a4a;
-  --muted: #777777;
+  --muted: #666666;
   --muted-dim: #aaaaaa;
   --accent: #b8860b;
   --accent-bright: #d4a017;
@@ -685,7 +685,6 @@ html[dir='rtl'] .title-row span:not(:last-child)::after {
   50% {
     transform: scale(1.3);
     opacity: 1;
-    box-shadow: 0 0 16px var(--accent-bright);
   }
 }
 
@@ -1446,14 +1445,14 @@ html[dir='rtl'] .eyebrow {
 }
 
 html[dir='rtl'] .section-label,
-html[dir='rtl'] .skill-group h4,
+html[dir='rtl'] .skill-group-title,
 html[dir='rtl'] .exp-subhead,
 html[dir='rtl'] .contact-label {
   font-family: var(--fa-sans);
   letter-spacing: 0;
 }
 
-html[dir='rtl'] .info-card h4 {
+html[dir='rtl'] .info-card-title {
   letter-spacing: 0;
   font-family: var(--fa-sans);
   font-size: 11px;
@@ -1463,7 +1462,7 @@ html[dir='rtl'] .info-card .big,
 html[dir='rtl'] .stat-num,
 html[dir='rtl'] .main-section h2,
 html[dir='rtl'] .exp-title,
-html[dir='rtl'] .project-card h5 {
+html[dir='rtl'] .project-title {
   font-family: var(--fa-sans);
   font-weight: 700;
 }
@@ -1558,14 +1557,12 @@ html[dir='rtl'] .knowledge-item {
   animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.avatar {
-  animation:
-    scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards,
-    float 4s ease-in-out 1.5s infinite;
+.avatar-wrapper {
+  animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
 }
 
-.name-block {
-  animation: fadeIn 0.6s ease-out 0.3s backwards;
+.avatar {
+  animation: float 4s ease-in-out 1.5s infinite;
 }
 
 .contact-block {
@@ -1768,7 +1765,7 @@ html[dir='rtl'] .scroll-reveal-right {
 
   .main-section h2,
   .exp-title,
-  .project-card h5 {
+  .project-title {
     color: #000;
   }
 
@@ -1781,7 +1778,7 @@ html[dir='rtl'] .scroll-reveal-right {
   .eyebrow,
   .exp-meta,
   .section-num,
-  .skill-group h4,
+  .skill-group-title,
   .exp-subhead {
     color: #8a6d2a;
   }

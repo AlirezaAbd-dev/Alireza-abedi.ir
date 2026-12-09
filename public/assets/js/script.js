@@ -67,8 +67,10 @@ setTheme(savedTheme);
 // Top Scroll Progress Bar
 // ========================================
 const progressBar = document.getElementById('scroll-progress');
+let scrollTicking = false;
 
 function updateScrollProgress() {
+  scrollTicking = false;
   if (!progressBar) return;
   const scrollTop = window.scrollY || document.documentElement.scrollTop;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -76,14 +78,21 @@ function updateScrollProgress() {
   progressBar.style.width = `${Math.min(Math.max(scrollPercent, 0), 100)}%`;
 }
 
-window.addEventListener('scroll', updateScrollProgress, { passive: true });
-updateScrollProgress();
+function scheduleScrollProgress() {
+  if (!scrollTicking) {
+    scrollTicking = true;
+    requestAnimationFrame(updateScrollProgress);
+  }
+}
+
+window.addEventListener('scroll', scheduleScrollProgress, { passive: true });
+requestAnimationFrame(updateScrollProgress);
 
 // ========================================
 // Dynamic Ambient Spotlight & Card Specular Lighting
 // ========================================
-let mouseX = window.innerWidth / 2;
-let mouseY = window.innerHeight / 2;
+let mouseX = 0;
+let mouseY = 0;
 let ticking = false;
 
 function updateSpotlight() {
@@ -114,20 +123,27 @@ function initAmbientConstellation() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) return null;
 
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
+  let width = 0;
+  let height = 0;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let resizeTicking = false;
 
   function resize() {
+    resizeTicking = false;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = width * dpr;
     canvas.height = height * dpr;
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('resize', () => {
+    if (!resizeTicking) {
+      resizeTicking = true;
+      requestAnimationFrame(resize);
+    }
+  }, { passive: true });
 
   const particleCount = Math.min(Math.floor((width * height) / 18000), 75);
   const particles = [];
@@ -686,7 +702,9 @@ function applyAnimationClasses() {
 // ========================================
 applyAnimationClasses();
 initScrollAnimations();
-window.ambientConstellation = initAmbientConstellation();
+requestAnimationFrame(() => {
+  window.ambientConstellation = initAmbientConstellation();
+});
 window.roleRotator = initRoleRotator();
 initFloatingNav();
 init3DCardTilt();

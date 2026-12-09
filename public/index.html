@@ -100,8 +100,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="preload" href="avatar.png" as="image" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
+    <link rel="preload" as="image" type="image/webp" imagesrcset="avatar-160.webp 160w, avatar-256.webp 256w" imagesizes="(max-width: 600px) 76px, 128px" />
 
     <link rel="stylesheet" href="styles.css" />
   <body>
@@ -201,7 +202,10 @@
         <header class="header">
           <div class="header-content">
             <div class="avatar-wrapper">
-              <img src="avatar.png" alt="Alireza Abedi" class="avatar" width="120" height="120" loading="eager" fetchpriority="high" />
+              <picture>
+                <source type="image/webp" srcset="avatar-160.webp 160w, avatar-256.webp 256w" sizes="(max-width: 600px) 76px, 128px" />
+                <img src="avatar.png" alt="Alireza Abedi" class="avatar" width="120" height="120" loading="eager" fetchpriority="high" />
+              </picture>
             </div>
             <div class="name-block">
               <div class="eyebrow"><span class="status-pulse" aria-hidden="true"><span class="pulse-ring"></span><span class="pulse-dot"></span></span>Available for Remote · Guilan, Iran</div>
@@ -251,7 +255,7 @@
                 Skills</div>
 
               <div class="skill-group">
-                <h4 class="skill-group-title">Frontend</h4>
+                <h2 class="skill-group-title">Frontend</h2>
                 <div class="skill-tags">
                   <span class="skill-tag">Next.js</span>
                   <span class="skill-tag">Angular</span>
@@ -266,7 +270,7 @@
               </div>
 
               <div class="skill-group">
-                <h4 class="skill-group-title">Backend</h4>
+                <h2 class="skill-group-title">Backend</h2>
                 <div class="skill-tags">
                   <span class="skill-tag">ASP.NET Core</span>
                   <span class="skill-tag">C#</span>
@@ -278,7 +282,7 @@
               </div>
 
               <div class="skill-group">
-                <h4 class="skill-group-title">Databases</h4>
+                <h2 class="skill-group-title">Databases</h2>
                 <div class="skill-tags">
                   <span class="skill-tag">PostgreSQL</span>
                   <span class="skill-tag">MongoDB</span>
@@ -287,7 +291,7 @@
               </div>
 
               <div class="skill-group">
-                <h4 class="skill-group-title">Architecture &amp; Design</h4>
+                <h2 class="skill-group-title">Architecture &amp; Design</h2>
                 <div class="skill-tags">
                   <span class="skill-tag">Clean Architecture</span>
                   <span class="skill-tag">DDD</span>
@@ -299,7 +303,7 @@
               </div>
 
               <div class="skill-group">
-                <h4 class="skill-group-title">Messaging &amp; Infrastructure</h4>
+                <h2 class="skill-group-title">Messaging &amp; Infrastructure</h2>
                 <div class="skill-tags">
                   <span class="skill-tag">RabbitMQ</span>
                   <span class="skill-tag">Git</span>
@@ -313,11 +317,11 @@
               <div class="section-label"><span class="section-num">02</span>
                 Languages</div>
               <div class="info-card">
-                <h4 class="info-card-title">Persian</h4>
+                <h2 class="info-card-title">Persian</h2>
                 <div class="big">Native</div>
               </div>
               <div class="info-card">
-                <h4 class="info-card-title">English</h4>
+                <h2 class="info-card-title">English</h2>
                 <div class="big">Professional Working</div>
                 <p class="muted">Proficiency</p>
               </div>
@@ -327,13 +331,13 @@
               <div class="section-label"><span class="section-num">03</span>
                 Education</div>
               <div class="info-card">
-                <h4 class="info-card-title">Bachelor's Degree</h4>
+                <h2 class="info-card-title">Bachelor's Degree</h2>
                 <div class="big">Shahid Chamran Rasht</div>
                 <p class="edu-detail">Graduation Year: 2025</p>
                 <p class="muted">University</p>
               </div>
               <div class="info-card">
-                <h4 class="info-card-title">Master's Degree</h4>
+                <h2 class="info-card-title">Master's Degree</h2>
                 <div class="big">Islamic Azad University, Rasht</div>
                 <p class="edu-detail">Software Engineering</p>
                 <p class="muted">In Progress</p>
@@ -429,8 +433,8 @@
                 <div class="exp-subhead">Major Projects</div>
 
                 <div class="project-card project-featured">
-                  <h5 class="project-title">CRM Platform
-                    <span class="project-tag">Internal</span></h5>
+                  <h4 class="project-title">CRM Platform
+                    <span class="project-tag">Internal</span></h4>
                   <p class="project-desc">Developed key frontend modules and user interfaces. Built
                     backend services using NestJS and MongoDB.
                     <strong>Reduced manual data entry by 70%</strong>
@@ -439,8 +443,8 @@
                 </div>
 
                 <div class="project-card project-featured">
-                  <h5 class="project-title">Accounting System
-                    <span class="project-tag">Enterprise</span></h5>
+                  <h4 class="project-title">Accounting System
+                    <span class="project-tag">Enterprise</span></h4>
                   <p class="project-desc">Developed a complete accounting management panel. Created
                     reusable frontend architecture and component structures.
                     Improved usability and maintainability of business-critical
@@ -448,16 +452,16 @@
                 </div>
 
                 <div class="project-card">
-                  <h5 class="project-title">Educational Content Platform
-                    <span class="project-tag">Product</span></h5>
+                  <h4 class="project-title">Educational Content Platform
+                    <span class="project-tag">Product</span></h4>
                   <p class="project-desc">Built a video management and course administration system.
                     Developed interfaces for managing educational content and
                     student access.</p>
                 </div>
 
                 <div class="project-card">
-                  <h5 class="project-title">Interactive Learning Game
-                    <span class="project-tag">Full-Stack</span></h5>
+                  <h4 class="project-title">Interactive Learning Game
+                    <span class="project-tag">Full-Stack</span></h4>
                   <p class="project-desc">Designed and developed an educational game using Next.js.
                     Implemented backend services with NestJS and MongoDB.
                     Integrated game experiences into learning workflows to
@@ -465,8 +469,8 @@
                 </div>
 
                 <div class="project-card">
-                  <h5 class="project-title">Marketing &amp; Campaign Websites
-                    <span class="project-tag">Web</span></h5>
+                  <h4 class="project-title">Marketing &amp; Campaign Websites
+                    <span class="project-tag">Web</span></h4>
                   <p class="project-desc">Developed landing pages and campaign websites for company
                     marketing initiatives. Delivered responsive, optimized, and
                     SEO-friendly user experiences.</p>
@@ -513,7 +517,7 @@
                 Selected Project Experience</h2>
 
               <div class="project-card project-featured">
-                <h5 class="project-title">CRM System</h5>
+                <h3 class="project-title">CRM System</h3>
                 <p class="project-desc">Full-stack development using NestJS and MongoDB. Designed
                   business workflows and administrative tools.
                   <strong>Reduced manual data entry by 70%</strong>
@@ -521,19 +525,19 @@
               </div>
 
               <div class="project-card project-featured">
-                <h5 class="project-title">Accounting Management Platform</h5>
+                <h3 class="project-title">Accounting Management Platform</h3>
                 <p class="project-desc">Developed enterprise-style accounting dashboard. Focused on
                   maintainability, performance, and user experience.</p>
               </div>
 
               <div class="project-card">
-                <h5 class="project-title">Educational Platform</h5>
+                <h3 class="project-title">Educational Platform</h3>
                 <p class="project-desc">Video and course management system. Administrative tools for
                   content organization and delivery.</p>
               </div>
 
               <div class="project-card">
-                <h5 class="project-title">Interactive Educational Game</h5>
+                <h3 class="project-title">Interactive Educational Game</h3>
                 <p class="project-desc">Full-stack application built with Next.js and NestJS.
                   Integrated into learning platform to increase engagement.</p>
               </div>
@@ -583,7 +587,10 @@
         <header class="header">
           <div class="header-content">
             <div class="avatar-wrapper">
-              <img src="avatar.png" alt="علیرضا عابدی - توسعه دهنده فرانت اند و فول استک (Alireza Abedi)" class="avatar" width="120" height="120" loading="eager" fetchpriority="high" />
+              <picture>
+                <source type="image/webp" srcset="avatar-160.webp 160w, avatar-256.webp 256w" sizes="(max-width: 600px) 76px, 128px" />
+                <img src="avatar.png" alt="علیرضا عابدی - توسعه دهنده فرانت اند و فول استک (Alireza Abedi)" class="avatar" width="120" height="120" loading="eager" fetchpriority="high" />
+              </picture>
             </div>
             <div class="name-block">
               <div class="eyebrow"><span class="status-pulse" aria-hidden="true"><span class="pulse-ring"></span><span class="pulse-dot"></span></span>آماده برای دورکاری · گیلان، ایران</div>
@@ -633,7 +640,7 @@
                 فنی</div>
 
               <div class="skill-group">
-                <h4 class="skill-group-title">فرانت‌اند</h4>
+                <h2 class="skill-group-title">فرانت‌اند</h2>
                 <div class="skill-tags">
                   <span class="skill-tag">Next.js</span>
                   <span class="skill-tag">Angular</span>
@@ -648,7 +655,7 @@
               </div>
 
               <div class="skill-group">
-                <h4 class="skill-group-title">بک‌اند</h4>
+                <h2 class="skill-group-title">بک‌اند</h2>
                 <div class="skill-tags">
                   <span class="skill-tag">ASP.NET Core</span>
                   <span class="skill-tag">C#</span>
@@ -660,7 +667,7 @@
               </div>
 
               <div class="skill-group">
-                <h4 class="skill-group-title">پایگاه داده</h4>
+                <h2 class="skill-group-title">پایگاه داده</h2>
                 <div class="skill-tags">
                   <span class="skill-tag">PostgreSQL</span>
                   <span class="skill-tag">MongoDB</span>
@@ -669,7 +676,7 @@
               </div>
 
               <div class="skill-group">
-                <h4 class="skill-group-title">معماری و طراحی</h4>
+                <h2 class="skill-group-title">معماری و طراحی</h2>
                 <div class="skill-tags">
                   <span class="skill-tag">معماری تمیز</span>
                   <span class="skill-tag">DDD</span>
@@ -681,7 +688,7 @@
               </div>
 
               <div class="skill-group">
-                <h4 class="skill-group-title">پیام‌رسانی و زیرساخت</h4>
+                <h2 class="skill-group-title">پیام‌رسانی و زیرساخت</h2>
                 <div class="skill-tags">
                   <span class="skill-tag">RabbitMQ</span>
                   <span class="skill-tag">Git</span>
@@ -695,11 +702,11 @@
               <div class="section-label"><span class="section-num">۰۲</span>
                 زبان‌ها</div>
               <div class="info-card">
-                <h4 class="info-card-title">فارسی</h4>
+                <h2 class="info-card-title">فارسی</h2>
                 <div class="big">زبان مادری</div>
               </div>
               <div class="info-card">
-                <h4 class="info-card-title">انگلیسی</h4>
+                <h2 class="info-card-title">انگلیسی</h2>
                 <div class="big">تسلط حرفه‌ای کاری</div>
               </div>
             </div>
@@ -708,12 +715,12 @@
               <div class="section-label"><span class="section-num">۰۳</span>
                 تحصیلات</div>
               <div class="info-card">
-                <h4 class="info-card-title">مدرک کارشناسی</h4>
+                <h2 class="info-card-title">مدرک کارشناسی</h2>
                 <div class="big">دانشگاه شهید چمران رشت</div>
                 <p class="edu-detail">سال فارغ‌التحصیلی: ۱۴۰۴ (۲۰۲۵)</p>
               </div>
               <div class="info-card">
-                <h4 class="info-card-title">کارشناسی ارشد</h4>
+                <h2 class="info-card-title">کارشناسی ارشد</h2>
                 <div class="big">دانشگاه آزاد اسلامی رشت</div>
                 <p class="edu-detail">رشته مهندسی نرم‌افزار</p>
                 <p class="muted">در حال تحصیل</p>
@@ -807,8 +814,8 @@
                 <div class="exp-subhead">پروژه‌های اصلی</div>
 
                 <div class="project-card project-featured">
-                  <h5 class="project-title">پلتفرم CRM
-                    <span class="project-tag">داخلی</span></h5>
+                  <h4 class="project-title">پلتفرم CRM
+                    <span class="project-tag">داخلی</span></h4>
                   <p class="project-desc">توسعه ماژول‌های کلیدی فرانت‌اند و رابط‌های کاربری. ساخت
                     خدمات بک‌اند با NestJS و MongoDB.
                     <strong>کاهش ۷۰٪ ورود دستی داده</strong>
@@ -816,31 +823,31 @@
                 </div>
 
                 <div class="project-card project-featured">
-                  <h5 class="project-title">سیستم حسابداری
-                    <span class="project-tag">سازمانی</span></h5>
+                  <h4 class="project-title">سیستم حسابداری
+                    <span class="project-tag">سازمانی</span></h4>
                   <p class="project-desc">توسعه پنل کامل مدیریت حسابداری. ایجاد معماری فرانت‌اند قابل
                     استفاده مجدد و ساختار کامپوننت. بهبود قابلیت استفاده و
                     نگهداری جریان‌های کاری حیاتی کسب‌وکار.</p>
                 </div>
 
                 <div class="project-card">
-                  <h5 class="project-title">پلتفرم محتوای آموزشی
-                    <span class="project-tag">محصول</span></h5>
+                  <h4 class="project-title">پلتفرم محتوای آموزشی
+                    <span class="project-tag">محصول</span></h4>
                   <p class="project-desc">ساخت سیستم مدیریت ویدیو و مدیریت دوره. توسعه رابط‌های
                     مدیریت محتوای آموزشی و دسترسی دانشجویان.</p>
                 </div>
 
                 <div class="project-card">
-                  <h5 class="project-title">بازی آموزشی تعاملی
-                    <span class="project-tag">فول‌استک</span></h5>
+                  <h4 class="project-title">بازی آموزشی تعاملی
+                    <span class="project-tag">فول‌استک</span></h4>
                   <p class="project-desc">طراحی و توسعه بازی آموزشی با Next.js. پیاده‌سازی خدمات
                     بک‌اند با NestJS و MongoDB. ادغام تجربیات بازی در جریان‌های
                     کاری یادگیری برای بهبود مشارکت دانشجویان.</p>
                 </div>
 
                 <div class="project-card">
-                  <h5 class="project-title">وب‌سایت‌های بازاریابی و کمپین
-                    <span class="project-tag">وب</span></h5>
+                  <h4 class="project-title">وب‌سایت‌های بازاریابی و کمپین
+                    <span class="project-tag">وب</span></h4>
                   <p class="project-desc">توسعه صفحات فرود و وب‌سایت‌های کمپین برای ابتکارات
                     بازاریابی شرکت. تحویل تجربیات کاربری واکنش‌گرا، بهینه و سئو
                     دوستانه.</p>
@@ -887,7 +894,7 @@
                 تجربه پروژه‌های منتخب</h2>
 
               <div class="project-card project-featured">
-                <h5 class="project-title">سیستم CRM</h5>
+                <h3 class="project-title">سیستم CRM</h3>
                 <p class="project-desc">توسعه فول‌استک با NestJS و MongoDB. طراحی جریان‌های کاری
                   کسب‌واری و ابزارهای مدیریتی.
                   <strong>کاهش ۷۰٪ ورود دستی داده</strong>
@@ -895,19 +902,19 @@
               </div>
 
               <div class="project-card project-featured">
-                <h5 class="project-title">پلتفرم مدیریت حسابداری</h5>
+                <h3 class="project-title">پلتفرم مدیریت حسابداری</h3>
                 <p class="project-desc">توسعه داشبورد حسابداری سبک سازمانی. تمرکز بر قابلیت نگهداری،
                   عملکرد و تجربه کاربری.</p>
               </div>
 
               <div class="project-card">
-                <h5 class="project-title">پلتفرم آموزشی</h5>
+                <h3 class="project-title">پلتفرم آموزشی</h3>
                 <p class="project-desc">سیستم مدیریت ویدیو و دوره. ابزارهای مدیریتی برای سازماندهی و
                   تحویل محتوا.</p>
               </div>
 
               <div class="project-card">
-                <h5 class="project-title">بازی آموزشی تعاملی</h5>
+                <h3 class="project-title">بازی آموزشی تعاملی</h3>
                 <p class="project-desc">برنامه فول‌استک ساخته‌شده با Next.js و NestJS. ادغام در
                   پلتفرم یادگیری برای افزایش مشارکت.</p>
               </div>
@@ -954,6 +961,6 @@
         <p><strong>Note:</strong> JavaScript is optional. Complete English and Persian resume content is fully rendered above and below without scripts.</p>
       </div>
     </noscript>
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
   </body>
 </html>
