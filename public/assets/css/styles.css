@@ -742,7 +742,7 @@ html[dir='rtl'] .role-cursor {
 }
 
 html[dir='rtl'] .contact-block {
-  text-align: left;
+  text-align: right;
 }
 
 .contact-label {
@@ -779,7 +779,8 @@ html[dir='rtl'] .contact-link {
 }
 
 html[dir='rtl'] .contact-block a[href^='tel:'],
-.contact-block a[href^='tel:'] {
+.contact-block a[href^='tel:'],
+.contact-block .contact-text {
   direction: ltr;
   unicode-bidi: isolate;
 }
